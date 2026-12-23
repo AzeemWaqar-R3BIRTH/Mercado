@@ -1,0 +1,658 @@
+Part 1: Complete Generic Master Prompt (Copy & Paste)
+Text
+Build a bespoke, interactive 8-chapter B2B Commercial Growth Proposal web application prepared by Rex Media for [CLIENT_NAME].
+=====================================================================
+AGENCY & CLIENT CONFIGURATION
+=====================================================================
+Agency Contact (Keep Exact Across UI, Links, Modals, PDF & Tests):
+· Agency Name: Rex Media
+· Email: contact@rexmedia.ae
+· Phone & WhatsApp: +923102908090 (hrefs: tel:+923102908090 and https://wa.me/923102908090)
+· Website: https://www.rexmedia.ae (label: www.rexmedia.ae)
+Client Inputs (Fill Per Project):
+· Brand Name: [CLIENT_NAME]
+· Industry & Positioning: [INDUSTRY] (e.g., Restaurant / Cafe / Clinic / Real Estate / Salon / Retail / Fitness / B2B SaaS)
+· City & Locations / Branches: [BRANCH_NAMES, OPERATING_HOURS, MAPS_URLS & KEY_PHYSICAL_ASSETS]
+· Client Links: Website [CLIENT_WEBSITE], Social [CLIENT_SOCIAL_HANDLE_AND_URL]
+· Target Deployment Subdomain: [SUBDOMAIN.rexmedia.ae]
+· Direct Local Rivals (5 Competitors): [RIVAL_1], [RIVAL_2], [RIVAL_3], [RIVAL_4], [RIVAL_5]
+· Currency & Monthly Retainer (Revealed ONLY in Chapter 08): [TOTAL_MONTHLY_PRICE] (ad spend separate)
+· 8 Core Monthly Services & Itemized Prices: [LIST_8_SERVICES_WITH_MONTHLY_PRICES]
+· Optional Custom Add-Ons: [LIST_2_TO_3_OUT_OF_SCOPE_ADDONS]
+=====================================================================
+2. REX MEDIA EDITORIAL DESIGN LANGUAGE
+Visual Aesthetic: Editorial Executive Print + Architectural Spatial Depth (never generic neon SaaS dashboards or floating pill clutter).
+Typography (Google Fonts + @theme CSS tokens):
+· Display / Headings: "Fraunces", Georgia, serif (text-wrap: balance, tight editorial leading)
+· Body / UI: "Plus Jakarta Sans", system-ui, sans-serif
+· Metrics / Chapter Numbers / Prices: "JetBrains Mono", monospace (tabular-nums)
+Color System & Band Alternation (Default Rex Media Palette — adapt primary dark ink to client if desired while maintaining high contrast):
+· Alternating Light Editorial Paper Bands: Warm Stone #F2EFE9 alternating with Ivory #FAF8F4, separated by crisp 1px borders (rgba(9,59,50,0.14)).
+· Primary Brand Ink / Dark Showcase Surface: Deep Forest #093B32 (with off-white #FAF8F4 text).
+· Luxury Accent & Dark-Surface Highlight: Warm Aged Gold #FFCA28 and Warm Sand #E5C6A0.
+· Eyebrow / Section Labels: Roasted Bronze #7A522C (uppercase tracking-[0.18em]).
+· Leak / Pain-Point / Risk Surfaces: Terracotta #9A3412 on warm tinted ivory #FBF6F1.
+Branded Preloader:
+· Full-screen dark #093B32 entrance featuring transparent Rex Media light logo (./assets/brand/rex-media-logo-light.png), [CLIENT_NAME] · Commercial Growth Proposal subtitle, and slim gold progress bar (~800ms fadeout). Skip automatically on ?autostart=1 or prefers-reduced-motion: reduce.
+Dynamic Adaptive Cursor (hover: hover & pointer: fine devices only):
+· Custom ring + center dot tracking pointer coordinates; samples background luminance stack under pointer (elementsFromPoint + data-cursor-theme="dark|light") and switches seamlessly between Obsidian (#121212) on light bands and Gold (#FFCA28) on dark cards/headers/portals.
+Sticky 3-Zone Header:
+· Left: Transparent Rex Media dark logo + vertical hairline + Client Brand Name.
+· Center: Single-line Chapter nav links (no wrapping).
+· Right: Direct PDF download button + Order Your Growth primary CTA + mobile/tablet slide-down chapter drawer.
+=====================================================================
+3. STRICT COPY, HOOK, PUNCTUATION & PRICING RULES
+Pain-Point Hook Main Heading (NO Claims):
+Never write the Chapter 01 <h1> as an agency claim or boast ("We will grow your bookings"). Write a sharp, engaging question/contrast hook rooted in the client's verified strengths vs. their everyday pain points (underutilized capacity, discount dependency, louder rivals stealing maps/search, leaked inquiries).
+ZERO Pricing Upfront:
+Never show prices, package numbers, or retainer figures in the hero, top cards, nav bar, or Chapters 01–07. Keep all commercial pricing strictly inside the final chapter (Chapter 08) after building urgency, audit clarity, competitive contrast, 3D system value, and roadmap trust.
+Strict Zero-Hyphen & Zero-Dash Rule:
+Do NOT output -, –, or — anywhere in user-facing UI copy, headings, nav labels, <title>, meta tags, WhatsApp/email templates, or generated PDF strings (use · or spaces). Enforce this in automated unit tests.
+Remove Print Page Completely:
+Do NOT include any "Print Page" button, printable preview modal, or window.print() workflow. Keep only direct Download Full Proposal PDF.
+=====================================================================
+4. STAGE 1 — STARTING 3D ENTRANCE & DIVE-INTO-PROPOSAL PORTAL
+Build a full-viewport fixed Three.js WebGL intro portal behind the preloader that opens an iconic, industry-matched 3D vessel/container for [CLIENT_NAME] and dives straight inside to launch Chapter 01:
+Choose / invent a bespoke multi-part Three.js object tailored to [INDUSTRY]:
+Restaurant / Heritage Dining (e.g., Khansama): Hammered copper & brass handi/deg on a carved dark platter surrounded by instanced whole spices; brass clasp pops, domed lid swings open, golden saffron steam rises, camera dives into a glowing concentric spice-mandala vortex.
+Coffee Shop / Cafe: Botanical ceramic lidded coffee cup on saucer surrounded by dark roasted coffee beans (setHex palette); brass clasp unlatches, rear-hinged lid swings open, rising crema steam wisps & spinning latte-art rosetta vortex appear inside.
+Pizzeria / Fast Casual: Branded artisan pizza box with front fold tab & twine; clasp releases, box lid swings open, rising wood-fired steam & glowing crust-ring tunnel pull the camera inside.
+Bakery / Patisserie: Gold-clasped keepsake pastry box that unlatches and blooms open into swirling caramel/vanilla light rings.
+Clinic / Dental / Wellness / Skincare: Frosted emerald & brushed brass apothecary glass vessel whose precision cap unlatches into luminous golden botanical rings.
+Real Estate / Architecture / Automotive / B2B: Monolith brass-clasped architectural dossier vault or presentation case whose hinged cover lifts into an illuminated geometric atrium tunnel.
+Technical Choreography & Resilience Requirements:
+Idle Pose: Smooth subtle float + responsive pointer parallax tilt; positioned cleanly above a compact, non-blocking bottom dock (Open [Object] & Enter Proposal) with top-right Sound Off/On and Skip Intro buttons.
+Trigger: Clicking/tapping the 3D object (simplified raycast collider), clicking the bottom CTA, or pressing Enter/Space starts the ~2.45s dive (Escape skips).
+Multi-Phase Animation (evaluateDivePose pure state machine):
+Front sculpted brass clasp rotates open.
+Rear-hinged lid lifts and swings open past 90 degrees (~115–120 deg) as feathered radial-gradient particles rise and an interior PointLight illuminates 4 concentric glowing parallax rings + a spinning branded vortex disc inside the hollow chamber.
+Camera arcs smoothly overhead along a quadratic Bezier curve, widens FOV dynamically (+34 deg), and plunges vertically down inside the chamber while crossfading a warm veil directly into Chapter 01 at scroll y = 0.
+Engineering Guardrails:
+· Use exact 0 and 1 boundary clamping in all easing curves and wall-clock elapsed timing ((now - diveStartMs) / 1000) so low-FPS/software WebGL never stretches duration.
+· Detect software WebGL (SwiftShader/llvmpipe), synchronize via afterDraw(), light with RoomEnvironment + PMREMGenerator IBL + 3-point studio lighting, adapt camera FOV for portrait mobile vs tablet vs desktop so the entire object sits unclipped inside viewport bounds.
+· Bypass automatically via ?autostart=1 or prefers-reduced-motion: reduce, include a "Replay 3D Entrance" button in the footer, and cleanly dispose all Three.js geometries, materials, textures, and renderers on unmount.
+=====================================================================
+5. 8-CHAPTER PROPOSAL STRUCTURE & CHAPTER 04 3D EXPLORER
+Chapter 01 · The Urgent Wake Up:
+Pain-point hook <h1>, verified client & branch card (with Maps & social links), 4 "What Waiting Costs You Every Day" cards, and 4 "Immediate Business Gains" cards.
+Chapter 02 · Brand Audit & The Revenue Leak:
+2-column comparison: "Assets Already Paid For (Strengths to Protect)" vs "Specific Strategic Leaks Fixed".
+Chapter 03 · The Competitive Landscape:
+5 real local/category competitors showing Positioning, "Why They Steal Orders / Clients", and "[CLIENT_NAME] Counter Strategy".
+Chapter 04 · Core Growth Architecture (Second Interactive 3D Stage):
+Interactive Three.js architectural stage centered on [CLIENT_NAME]'s signature 3D object surrounded by 8 clickable orbital stations representing the 8 core services:
+· Interactive OrbitControls + smooth camera focus transitions when selecting any service node.
+· Stage filter presets (All 8 Services, Demand & Content, Trust & Search, Conversion & Tracking).
+· Interactive Layer / Explode slider + Reset View + Sound On/Off toggle (synced with Intro Portal state).
+· Glowing conduit arcs linking connected services, plus a structured inspector panel showing Classification, Problem Solved, Execution, and Commercial Outcome.
+Chapter 05 · Search, Reviews & Direct Website Conversion:
+3 pillars covering Local Map Profiles/Reviews, Technical SEO & Generative AI Search (GEO), and Website Conversion Care.
+Chapter 06 · Local Buzz, Campaigns & Repeat Loyalty:
+3 content/loyalty pillars (stopping deep margin-eroding discounting) + 4-stage Performance Funnel (Discover -> Consider -> Visit/Enquire -> Measure & Optimise).
+Chapter 07 · 6 Month Roadmap & 3 Pillar Commercial Accountability:
+3 phases (Months 1 to 2, Months 3 to 4, Months 5 to 6) + 3 Accountability Pillars (Attention, Discovery, Commercial Outcomes Tied to Real Sales).
+Chapter 08 · Investment, Monthly Deliverables & Order Your Growth (ONLY Price Section):
+Dark #093B32 Confirmed Retainer Banner, mandatory Single-Column Deliverables List (items 01..08 stacked vertically on desktop, mobile & PDF), Optional Add-ons (Custom quotation required), Client Responsibilities, "Order Your Growth Booking Summary", and direct Email / WhatsApp / Call / PDF actions.
+=====================================================================
+6. MOBILE-FIRST ENGAGING PROCEDURAL WEB AUDIO
+Synthesize rich, warm musical audio via Web Audio API (NO static/white noise loops, NO external .mp3/.wav file fetches):
+· Master compressor + lowpass warmth filter + warm room delay return.
+· Distinct lush Rhodes/kalimba chord voicings per service station, subtle 4-chord ambient background pad, and a custom ascending clasp + dive chime cue for the 3D entrance.
+Mobile & Tablet Compatibility (iOS Safari, iPadOS, Android & Desktop):
+· Set navigator.audioSession.type = 'playback' where supported so muted hardware side-switches do not mute toggled sound.
+· Synchronously unlock audio inside the user's first tap/click gesture by triggering a 1-sample silent PCM WAV data URI alongside AudioContext.resume().
+· Lift soundEnabled state in App.tsx so audio enabled in the 3D intro stays active in Chapter 04.
+=====================================================================
+7. CROSS-DEVICE EMAIL MODAL, WHATSAPP & SYNCHRONOUS PDF
+Cross-Device Email & Booking Modal:
+Clicking Email or Order Your Growth opens a prefilled modal with scope/branch selector, optional contact/notes fields, live brief preview, and 1-click actions for Gmail Web, Zoho Mail Web, Outlook Web, Default Mail App (mailto:), WhatsApp (https://wa.me/923102908090?text=...), Call (tel:+923102908090), plus Copy Email Address and Copy Full Message (with textarea fallback).
+Synchronous Branded PDF Download (jspdf):
+Generate a crisp multi-page PDF featuring embedded transparent Rex Media PNG logo, cover + clickable Chapter TOC, all 8 chapters synced with web copy (same Chapter 01 hook & Chapter 08 single-column investment breakdown), and clickable external hyperlinks (mailto:, wa.me/923102908090, tel:+923102908090, website, Maps, socials). Call doc.save(...) synchronously inside the click handler (zero async/await before save) so mobile browsers never block downloads.
+=====================================================================
+8. DEPLOYMENT CONFIGURATION & IMPLEMENTATION (GITHUB PAGES + HOSTINGER)
+Implement the following exact files in the codebase so pushing to main automatically deploys to [SUBDOMAIN.rexmedia.ae]:
+vite.config.ts: Set base: './' so all relative assets resolve cleanly on custom domains.
+public/CNAME: Single line containing exact custom subdomain [SUBDOMAIN.rexmedia.ae].
+index.html: Sync <title>, <meta name="description">, og:title, og:description, og:url, and <link rel="canonical"> to https://[SUBDOMAIN.rexmedia.ae]/ (with zero hyphens/dashes in title & descriptions).
+.github/workflows/deploy-gh-pages.yml:
+Yaml
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build static bundle
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+=====================================================================
+9. AUTOMATED TESTS & VISUAL VERIFICATION
+Write Node unit tests (tsx --test src/utils/*.test.ts) checking:
+3D intro dive pose timeline (>90 deg opening before plunge, exact 0/1 bounds, ?autostart=1 & reduced-motion bypass).
+Proposal integrity (8 chapters, 5 rivals, exact Chapter 08 total, exact +923102908090 / contact@rexmedia.ae, exact CNAME subdomain, zero hyphens/dashes).
+Branded PDF output (balanced page count, embedded logo image, exact Chapter 01 hook & Chapter 08 pricing, clickable links, zero stale numbers).
+Dynamic cursor luminance calculation & Chapter 04 orbital graph presets.
+Run tsc --noEmit + npm run build cleanly, verify rendered desktop (1440x900) and mobile (390x844) views + WebM 3D dive clip in headless Playwright with zero console errors, then remove .playwright-cli and output a clean dist/.
+Code
+---
+
+### Part 2: Deployment Setup & Operations Checklist (Per New Proposal)
+
+1. **Hostinger DNS Configuration (`hPanel -> Domains -> DNS / Nameservers`):**
+   - Add **1 `CNAME` record**:
+     - **Type:** `CNAME`
+     - **Name:** `<subdomain-prefix>` (e.g., `khansama`, `clinic`, `brand`)
+     - **Target / Points to:** `<your-github-username>.github.io` (e.g., `azeemwaqar-r3birth.github.io`)
+     - **TTL:** `300` (or default `14400`)
+   - Ensure there are **no conflicting `A`, `AAAA`, or `TXT` records** on that same subdomain name.
+
+2. **GitHub Pages & HTTPS Setup (`Repo -> Settings -> Pages`):**
+   - Set **Build and deployment -> Source** to **GitHub Actions**.
+   - Under **Custom domain**, enter `<subdomain>.rexmedia.ae` and click **Save**.
+   - Wait for **DNS check successful** (green checkmark).
+   - Wait for the SSL certificate to provision (usually 5–20 minutes), then check **Enforce HTTPS**.
+     - *Troubleshooting tip:* If `Enforce HTTPS` remains greyed out long after `DNS check successful` turns green, clear the custom domain field, save, re-enter `<subdomain>.rexmedia.ae`, and save again to force GitHub to re-trigger Let's Encrypt issuance.
+
+3. **Updating a Live Deployed Site:**
+   - Any future edits pushed to the `main` branch (`git push origin main`) automatically trigger `.github/workflows/deploy-gh-pages.yml` and update the live site in ~1–2 minutes—no manual redeploy steps required. Use this logo  the brand is mercadocoffeebar and their instagram is : https://www.instagram.com/mercadocoffeebar/ 
+
+
+# **REX MEDIA × MERCADO COFFEE BAR**
+
+## **Brand Growth, Content Production & Performance Marketing Proposal**
+
+**Strategic Objective:** Transform Mercado Coffee Bar from an influencer-led social media presence into a recognizable, performance-driven brand that consistently attracts customers, generates demand and contributes to measurable business growth.
+
+## **1. Understanding Mercado Coffee Bar**
+
+Mercado Coffee Bar already has a foundation to build upon.
+
+Based on the information provided:
+
+- Instagram account created in May 2025.
+- Approximately 9,392 followers.
+- An established presence within Karachi's coffee and cafe market.
+- A marketing approach that appears to rely heavily on influencer and micro-influencer collaborations.
+
+However, there are several opportunities to strengthen its digital presence and marketing strategy.
+
+### **Initial observations and opportunities**
+
+| Area                 | Initial observation                                              | Proposed improvement                 |
+| -------------------- | ---------------------------------------------------------------- | ------------------------------------ |
+| Content quality      | Inconsistent video production quality                            | Professional videography and editing |
+| Brand identity       | Lack of consistency across content                               | Defined creative direction           |
+| Posting frequency    | Limited original brand content                                   | 12 original reels every month        |
+| Influencer marketing | Significant reliance on collaborations                           | Structured influencer strategy       |
+| Advertising          | Potentially inefficient ad expenditure                           | Data-driven budget optimization      |
+| Audience conversion  | Followers and engagement need to translate into business results | Structured sales funnel              |
+| Brand positioning    | Opportunity for stronger differentiation                         | Consistent brand storytelling        |
+
+These are preliminary observations based on the available information, not verified conclusions about Mercado's advertising performance. A detailed audit will establish the actual situation.
+
+## **2. Competitor Analysis**
+
+Understanding the competitive landscape is essential to positioning Mercado effectively.
+
+We will evaluate competitors based on their brand positioning, content strategy, product presentation, customer experience and digital marketing approach.
+
+### **Key competitors**
+
+**1. Mamasako Coffee & Cookie**
+
+- Strong coffee and cookie pairing.
+- Clear product identity.
+- Memorable promotional concepts.
+- Strong neighbourhood positioning.
+
+**Opportunity for Mercado:** Develop signature product combinations and distinctive promotional campaigns that create stronger brand recall.
+
+**2. Drop Coffee Bar**
+
+- Specialty coffee positioning.
+- Beverage-focused product presentation.
+- Local neighbourhood presence.
+
+**Opportunity for Mercado:** Highlight its broader menu, food offerings, signature beverages and overall cafe experience through professional product storytelling.
+
+**3. Loop Coffee Co.**
+
+- Modern coffee shop identity.
+- Specialty-style beverages.
+- Local takeaway and coffee-run appeal.
+
+**Opportunity for Mercado:** Position itself as more than a takeaway coffee destination by highlighting its complete dining and social experience.
+
+**4. Sugar Latte**
+
+- Accessible coffee and dessert positioning.
+- Flavoured beverage options.
+- Casual hangout appeal.
+
+**Opportunity for Mercado:** Build a stronger premium perception through consistent visual presentation, product quality storytelling and lifestyle-driven content.
+
+### **What Mercado can do differently**
+
+The objective is not to imitate competitors. It is to identify opportunities to differentiate Mercado.
+
+We recommend focusing on three areas:
+
+1. **Visual Differentiation:** Establish a recognizable visual identity that makes Mercado's content instantly identifiable.
+2. **Product Differentiation:** Highlight signature drinks, food combinations and unique offerings.
+3. **Experience Marketing:** Give customers reasons to visit Mercado beyond simply purchasing coffee.
+
+## **3. Rex Media's Proposed Growth Strategy**
+
+Rex Media proposes an integrated marketing strategy combining professional content production, creative direction, influencer marketing, performance marketing and sales funnel development.
+
+Our objective is to bring all these elements together under one structured marketing system.
+
+### **A. Professional Content Production**
+
+[Дегазация кофе - как процесс влияет на аромат и свежесть](https://images.openai.com/static-rsc-4/xvTpsqRj30z6pHVFYrWEv8HYlNA_vjNMOHIeOE84w7V7trPl-McTULFAcBf7KpLBRL9sOPVtmaW_9eftjY-4UPcxYliIqNulJv7kInjkkiUshIfWeL7yGFRyNGvCDdbMQSR062Kf8EQoKNavUXxbO0O5HZvT7dQWxvVYj4RRsTM?purpose=inline)
+
+[Carpentier Kitchen Surabaya | Feel Good Food, Coffee & Vintage Cafe](https://images.openai.com/static-rsc-4/u9w151ARugALCONJCmKpC1xTyJ71ji4sEYOhT6-OBDfS9KRq01o5iMb54NDJKl4_5FGfrDOqf-c40CnZ8JaGY75W0RD9FxS5xo20UCDdwShz5xLrmPZ_IMpY0o4ocLXOWHP5OF143uduPQme8Z6xIVnvK_E3weVQ5VViAf2eDAA?purpose=inline)
+
+[Kaffee-Trends 2026: Wie der Kaffee der Zukunft „kickt“](https://images.openai.com/static-rsc-4/mG7HT7zEm8vqXYmjogQiPfxbx6iD5MUzmm4gApJci5WcFc53jziAbNufSweV8D1WyK-sYTsRhx5vdvlcHCdf21lKQAsLKCBu8jmP6rJckTBtRSnLa6oVCykFTSY6TM0QhGxhbD-fI37Y7PiH9C2s4cypcYod8dozMPLu4EUugAo?purpose=inline)
+
+[Coffee Photography: Latte Art, Bags & Cafe Shots Guide | FoodShot AI](https://images.openai.com/static-rsc-4/XHWj7XBxiDqjK2XlddBpy8CiI5SU56pZmtOi6v9M1YI65RRUTgsqcjuMpDjKj2FbhI1XlmTI9gbq6Q045z1rJZQ6zJ4Fs5yNHl0NyDnbUUUfNjaFfdOa_KPrABdrnyvOZJ0_ra6ha65wOQQUnonKXpGX38xOsy-9E_BUE6KbTO8?purpose=inline)
+
+11
+
+One of our primary priorities will be improving Mercado's overall production quality.
+
+We want every piece of original content to maintain a consistent professional standard, both visually and creatively.
+
+**Monthly deliverables:**
+
+- 12 professionally produced original reels.
+- 8 high-quality artistic static posts.
+- Professional photography and videography.
+- Creative direction and content planning.
+- Professional editing and colour grading.
+- Consistent reel covers and visual presentation.
+- Captions, hooks and CTA development.
+- Monthly content calendar.
+
+This will establish a consistent publishing schedule of approximately three original reels per week.
+
+Rather than relying primarily on influencer-generated content, Mercado will begin building its own independent content identity.
+
+### **B. Content Strategy: Every Reel Needs a Purpose**
+
+We will not produce random content simply to maintain posting frequency.
+
+Every content category will have a defined marketing objective.
+
+**1. Product-Focused Content**
+
+[Coffee Photography: Latte Art, Bags & Cafe Shots Guide | FoodShot AI](https://images.openai.com/static-rsc-4/XHWj7XBxiDqjK2XlddBpy8CiI5SU56pZmtOi6v9M1YI65RRUTgsqcjuMpDjKj2FbhI1XlmTI9gbq6Q045z1rJZQ6zJ4Fs5yNHl0NyDnbUUUfNjaFfdOa_KPrABdrnyvOZJ0_ra6ha65wOQQUnonKXpGX38xOsy-9E_BUE6KbTO8?purpose=inline)
+
+[foodshot.ai](https://foodshot.ai/blog/coffee-photography?utm_source=chatgpt.com)
+
+- Coffee preparation and signature drinks.
+- Food close-ups and product commercials.
+- Ingredients, textures and presentation.
+- Signature product highlights.
+
+*Objective: Generate product interest, appetite appeal and purchase intent.*
+
+**2. Lifestyle and Ambience Content**
+
+[Is Your Business Internet Fast Enough? A Filipino SME Guide](https://images.openai.com/static-rsc-4/UUZLZl1Wql-URvSWSKTiillhWHsErqENSOCLdEsC74lJztu6w4b_7uKQlo0N78WOQ5l14Ys9r41LQZUUoNR8A95oVciZx9NWEAaTTGga3UFHE7bmwLoWbeNX5j9rFenZoGg1tPgv9n2jalv7Zfv0xGCV0Z_h3s7SfREJSErOT4k?purpose=inline)
+
+[globe.com.ph](https://www.globe.com.ph/business/insights/business-internet-speed-filipino-sme-guide?utm_source=chatgpt.com)
+
+- Friends meeting over coffee.
+- Coffee dates.
+- Work sessions and casual meetings.
+- Cafe atmosphere and customer experiences.
+
+*Objective: Position Mercado as a destination for social interaction, relaxation and everyday experiences.*
+
+**3. Behind-the-Scenes Content**
+
+[What does coffee actually cost in Melbourne cafés?](https://images.openai.com/static-rsc-4/_uHvf7_QD_e3qHDTeZmVb-DhwgqFay1xvLWQub0aZi_viQ-jilJDhAaw7iVWRXRS_j0RSEpw8B4Rp8JQTF95Ad_FVfewikLYHDHxkMk-EAZvnTOVHBaW9D-BNJbp1d2q66IJ_AFBycW4tu2QqlA3Xx_4s3oQJU7iZVe3esy5zuQ?purpose=inline)
+
+[36parallelcoffee.com.au](https://www.36parallelcoffee.com.au/blogs/news/what-does-coffee-actually-cost-in-melbourne-cafes?utm_source=chatgpt.com)
+
+- Baristas preparing coffee.
+- Kitchen operations.
+- Ingredient preparation.
+- Team interactions.
+- Daily cafe activities.
+
+*Objective: Build authenticity, credibility and customer trust.*
+
+**4. Community and Engagement Content**
+
+[Another coffee and cafe company files Chapter 11 bankruptcy - TheStreet](https://images.openai.com/static-rsc-4/brP2Z5IXpvUDpzL70_edNgg-nVzREEeu-lFHharXkQ2Gp9DMcjg1oNt21UQt95csQDHXuQ_FBGokJ5moOVdoTzM6x_fXkbhUvo6p8lnFn2QBu3MLFi0TQs2vRokL30QC2FKL59TxuSKlJ4Okf0yPX1RhXowEV1A_zI1N3B31RAo?purpose=inline)
+
+[thestreet.com](https://www.thestreet.com/restaurants/distressed-coffee-cafe-brand-files-chapter-11-bankruptcy?utm_source=chatgpt.com)
+
+- Customer reactions.
+- Relatable and trend-based concepts.
+- Interactive content.
+- Customer-generated content.
+- Community-focused campaigns.
+
+*Objective: Increase engagement and strengthen the relationship between Mercado and its audience.*
+
+**5. Promotional and Conversion Content**
+
+[Cultra Inn](https://images.openai.com/static-rsc-4/pe7o0hwisaBqUTGyZNNgqEMm6aa1y3F8rZgsVA9OXwXXx0wBvmYpWS9AeSwbaoMlwxm0U59lGgjOXS_x_uOgr-yY3UDY6BjMTx5lfM0UzYlpHZ2k8rOlxKd5J2n1ia9HkZZcJdNNPsxHIjHQIAmAk2i9mkP2nElFXXg1ryILpqE?purpose=inline)
+
+[visitbelfast.com](https://visitbelfast.com/listing/cultra-inn/97371101/?utm_source=chatgpt.com)
+
+- Special offers and promotional campaigns.
+- Product launches.
+- Food and beverage combinations.
+- Limited-time offers.
+- Campaign-specific incentives.
+
+*Objective: Turn audience attention into actual enquiries, orders and visits.*
+
+### **C. Influencer Marketing Restructuring**
+
+Mercado has already been using influencer and micro-influencer collaborations to build awareness.
+
+We do not propose eliminating this strategy. Instead, we want to make it more structured, measurable and commercially effective.
+
+Our approach will include:
+
+- Identifying relevant Karachi-based food and lifestyle influencers.
+- Selecting micro-influencers based on audience relevance rather than follower count alone.
+- Assigning specific objectives to every collaboration.
+- Balancing influencer content with original brand content.
+- Using trackable promotional codes and campaign links.
+- Repurposing influencer-generated content for paid campaigns, subject to appropriate usage permissions.
+
+**The strategic shift:** Influencer marketing should support Mercado's overall marketing strategy, not become its entire marketing strategy.
+
+The brand must be capable of attracting and retaining customers through its own identity and content.
+
+### **D. Performance Marketing and Advertising Optimization**
+
+This will be one of the most important components of our partnership.
+
+Our objective is not simply to run advertisements. We want to understand how advertising expenditure contributes to actual business performance.
+
+We will begin with a detailed audit of Mercado's existing Meta advertising setup.
+
+The audit will examine:
+
+- Current monthly advertising expenditure.
+- Campaign objectives and structures.
+- Cost per result.
+- Audience targeting and segmentation.
+- Creative performance.
+- Reach, impressions and frequency.
+- Website, WhatsApp and order conversions.
+- Retargeting opportunities.
+- Potential campaign overlap and wasted expenditure.
+
+Following the audit, we will restructure campaigns and allocate budgets according to actual performance.
+
+Our focus will not be limited to likes, views or follower acquisition.
+
+**We will focus on the numbers that matter to the business.**
+
+### **E. Building a Complete Sales Funnel**
+
+We want to establish a marketing funnel that guides potential customers from discovering Mercado to actually visiting or ordering from it.
+
+## **Mercado's proposed sales funnel**
+
+**01. Awareness**
+
+# **Generate Relevant Reach**
+
+Original reels, influencer collaborations, local awareness campaigns and brand storytelling.
+
+**02. Consideration**
+
+# **Build Interest**
+
+Menu highlights, signature products, ambience, customer reviews and social proof.
+
+**03. Conversion**
+
+# **Generate Action**
+
+Promotional campaigns, directions, WhatsApp enquiries, delivery and order-focused advertising.
+
+**04. Retention**
+
+# **Encourage Repeat Visits**
+
+Loyalty campaigns, remarketing, repeat-purchase incentives and customer engagement.
+
+For example:
+
+- Someone watches a Mercado reel: Awareness.
+- Someone visits the Instagram profile and explores the menu: Consideration.
+- Someone contacts Mercado through WhatsApp or places an order: Conversion.
+- Someone has already visited Mercado: Retention and repeat purchase.
+
+We will also explore campaign-specific promotional codes, POS data and customer offers to help connect digital marketing activity with offline sales.
+
+## **4. Monthly Content Distribution**
+
+Our recommended monthly content distribution will be:
+
+| Content category               | Monthly quantity |
+| ------------------------------ | ---------------- |
+| Product commercials            | 3                |
+| Lifestyle and ambience         | 2                |
+| Behind the scenes              | 2                |
+| Trend-based and relatable      | 2                |
+| Promotional campaigns          | 2                |
+| Customer and community content | 1                |
+| **Total original reels**       | **12**           |
+
+In addition, we will produce 8 static creative posts per month, including artistic product photography, promotional graphics, menu highlights and brand-focused designs.
+
+Instagram Stories will also be utilized regularly for daily engagement, polls, customer reposts, promotions and reminders.
+
+## **5. Advertising Campaign Structure**
+
+We recommend dividing Mercado's advertising strategy into three major campaign categories.
+
+| Campaign type                | Primary objective                                                      |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Local Awareness              | Reach potential customers in surrounding areas                         |
+| Engagement and Consideration | Generate product interest, profile visits and video engagement         |
+| Conversion                   | Encourage directions, orders, WhatsApp enquiries and measurable visits |
+
+Our geographical focus will primarily be Gulistan-e-Johar and its surrounding catchment areas.
+
+We will test different creatives, advertising hooks and audience segments, identify the best-performing campaigns and gradually scale the campaigns generating stronger results.
+
+**Budget optimization does not necessarily mean spending less. It means getting better business results from the available budget.**
+
+## **6. Brand Positioning and Creative Direction**
+
+Mercado needs a recognizable and consistent visual identity across its digital platforms.
+
+Rex Media will establish and maintain:
+
+- A consistent visual language.
+- Defined colour grading.
+- Professional typography and graphic layouts.
+- Consistent product photography.
+- Recognizable reel covers.
+- A brand-specific editing style.
+- Consistent tone of voice.
+- Unified creative direction.
+
+Our objective is to make Mercado increasingly recognizable through its visual presentation and communication.
+
+## **7. First 90 Days Execution Roadmap**
+
+We propose dividing the initial engagement into three strategic phases.
+
+1. **Month 1: Audit, Foundation and Creative Restructuring**
+   - Complete social media audit.
+   - Meta Ads Manager audit.
+   - Competitor benchmarking.
+   - Establish brand visual direction.
+   - First professional content shoot.
+   - Production of 12 original reels and 8 static posts.
+   - Advertising campaign restructuring.
+   - Initial creative and audience testing.
+
+   **Primary objective:** Understand the existing marketing setup and establish a stronger professional foundation.
+2. **Month 2: Audience Growth and Campaign Optimization**
+   - Consistent content publishing.
+   - Product-specific advertising campaigns.
+   - Influencer collaboration restructuring.
+   - Retargeting implementation.
+   - Audience behaviour analysis.
+   - Creative and audience testing.
+
+   **Primary objective:** Improve audience quality, increase local brand awareness and strengthen customer acquisition.
+3. **Month 3: Conversion and Scaling**
+   - Identify the best-performing campaigns.
+   - Redistribute advertising budgets.
+   - Launch conversion-focused promotions.
+   - Introduce repeat-customer campaigns.
+   - Optimize the sales funnel.
+   - Prepare monthly performance comparisons.
+
+   **Primary objective:** Improve measurable conversions and establish a more sustainable marketing system.
+
+## **8. KPIs and Performance Reporting**
+
+Our reporting will extend beyond followers, likes and impressions.
+
+We will monitor the following performance indicators:
+
+| Category            | Performance indicators                                     |
+| ------------------- | ---------------------------------------------------------- |
+| Brand Awareness     | Reach, impressions and local audience reach                |
+| Content Performance | Reel views, watch time, shares and saves                   |
+| Community Growth    | Engagement rate, profile visits and followers              |
+| Advertising         | CPM, CPC, CTR and cost per result                          |
+| Conversions         | WhatsApp enquiries, directions and orders                  |
+| Business Growth     | Tracked visits, repeat purchases and ROAS where measurable |
+
+A monthly performance report will compare results against previous periods and outline improvements, weaknesses and the next month's action plan.
+
+Where POS, sales and conversion data are available, we will use them to connect marketing performance with actual business outcomes.
+
+## **9. What Rex Media Will Bring to Mercado**
+
+# **Complete Monthly Service Scope**
+
+# **12**
+
+**Original Reels**
+
+Professional production and editing
+
+# **8**
+
+**Static Creatives**
+
+Artistic, brand-focused designs
+
+# **Monthly**
+
+**Content Shoot**
+
+Planned photography and videography
+
+# **Ongoing**
+
+**Performance Marketing**
+
+Campaign management and optimization
+
+**Additional services**
+
+- Social media management and publishing.
+- Creative direction and brand consistency.
+- Content calendar development.
+- Influencer marketing strategy.
+- Meta advertising management.
+- Sales funnel development.
+- Audience research and retargeting.
+- Monthly performance reporting.
+
+## **10. What We Need From Mercado**
+
+To develop a strategy based on actual business performance, we will require:
+
+1. Instagram professional account insights.
+2. Meta Business Suite and Ads Manager access.
+3. Previous three months' advertising expenditure and campaign reports, where available.
+4. Monthly sales figures or POS reports.
+5. Best-selling products and highest-margin items.
+6. Existing influencer collaboration records.
+7. Website and ordering analytics, if available.
+
+This information will help us establish a proper performance baseline before making strategic decisions.
+
+## **11. Why Rex Media?**
+
+Mercado already has an audience, a market presence and an existing foundation of brand awareness through influencer collaborations.
+
+The next step should not simply be acquiring more followers.
+
+The next step should be converting existing attention into customers, building a recognizable brand identity and connecting marketing expenditure with measurable business performance.
+
+Rex Media wants to bring together professional production, strategic content, creative direction and performance marketing under one integrated growth strategy.
+
+# **We Don't Just Want Mercado to Be Seen. We Want Mercado to Grow.**
+
+Our objective is to build a brand that attracts attention, creates demand, earns customer trust and converts that attention into measurable business results.
+
+**From influencer-led visibility to a structured, performance-driven brand.**
+
+REX MEDIA | STRATEGY. CREATIVITY. DIGITAL GROWTH.
+
+**Final strategic recommendation:** Mercado should not view Rex Media as simply another agency providing monthly posts and reels. The value of this partnership lies in building an integrated marketing system where content, advertising, influencer collaborations and customer acquisition work together towards one common objective: sustainable business growth.

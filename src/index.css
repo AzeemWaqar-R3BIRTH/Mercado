@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-stone-paper: #F2EFE9;
+  --color-ivory-paper: #FAF8F4;
+  --color-forest-ink: #093B32;
+  --color-forest-deep: #062822;
+  --color-aged-gold: #FFCA28;
+  --color-warm-sand: #E5C6A0;
+  --color-roasted-bronze: #7A522C;
+  --color-terracotta-leak: #9A3412;
+  --color-terracotta-tint: #FBF6F1;
+  --color-obsidian-cursor: #121212;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #093B32;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F4;
+    color: #093B32;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ensure crisp accessibility focus rings */
+  :focus-visible {
+    outline: 2px solid #7A522C;
+    outline-offset: 2px;
+  }
+}
+
+.editorial-border {
+  border-color: rgba(9, 59, 50, 0.14);
+}
+
+.editorial-border-light {
+  border-color: rgba(250, 248, 244, 0.16);
+}
+
+.section-band-ivory {
+  background-color: #FAF8F4;
+  border-bottom: 1px solid rgba(9, 59, 50, 0.14);
+  scroll-margin-top: 4rem;
+}
+
+.section-band-stone {
+  background-color: #F2EFE9;
+  border-bottom: 1px solid rgba(9, 59, 50, 0.14);
+  scroll-margin-top: 4rem;
+}
+
+.section-band-forest {
+  background-color: #093B32;
+  color: #FAF8F4;
+  border-bottom: 1px solid rgba(250, 248, 244, 0.12);
+}
+
+/* Custom Range Slider for Chapter 04 Layer / Explode control */
+input[type="range"].rex-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(229, 198, 160, 0.35);
+  outline: none;
+}
+
+input[type="range"].rex-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FFCA28;
+  border: 2px solid #093B32;
+  cursor: pointer;
+}
+
+input[type="range"].rex-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FFCA28;
+  border: 2px solid #093B32;
+  cursor: pointer;
+}
+
+/* Adaptive cursor hidden on touch devices; active only for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor input[type="range"] {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
