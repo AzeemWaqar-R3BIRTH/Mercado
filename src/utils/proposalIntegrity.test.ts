@@ -36,15 +36,23 @@ function assertNoDashes(label: string, text: string) {
   );
 }
 
-test('proposal structure contains exactly 8 chapters, 4 rivals, and exact monthly sum', () => {
+test('proposal structure contains exactly 8 chapters, 6 rivals, 6 audit rows, and exact monthly sum', () => {
   assert.equal(CHAPTER_NAV.length, 8);
-  assert.equal(COMPETITORS.length, 4);
-  assert.equal(COMPETITORS.some((r) => /mamasako/i.test(`${r.id} ${r.name}`)), false);
-  assert.equal(GROWTH_SERVICES.length, 8);
+  assert.equal(COMPETITORS.length, 6);
+  assert.deepEqual(
+    COMPETITORS.map((r) => r.id),
+    ['drop', 'loop', 'lalounge', 'casabistro', 'terraza', 'klay'],
+  );
+  assert.equal(COMPETITORS.some((r) => /mamasako|sugarlatte|coffeewagera/i.test(`${r.id} ${r.name}`)), false);
 
+  assert.equal(AUDIT_LEAKS.length, 6);
+  assert.equal(AUDIT_LEAKS.some((row) => /brand identity/i.test(row.area)), false);
+  assert.equal(WAITING_COSTS.some((card) => /inconsistent visual identity/i.test(card.title)), false);
+
+  assert.equal(GROWTH_SERVICES.length, 8);
   const computedSum = GROWTH_SERVICES.reduce((sum, s) => sum + s.monthlyPricePkr, 0);
   assert.equal(computedSum, TOTAL_MONTHLY_RETAINER_PKR);
-  assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 240000);
+  assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 365000);
 
   const reelTotal = CONTENT_DISTRIBUTION.reduce((sum, item) => sum + item.quantity, 0);
   assert.equal(reelTotal, 12);

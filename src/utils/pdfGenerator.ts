@@ -404,54 +404,54 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 3);
 
   // =========================================================================
-  // PAGE 4: Chapter 03 · Competitive Landscape (All 4 Rivals)
+  // PAGE 4: Chapter 03 · Competitive Landscape (All 6 Rivals)
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
   addPageHeader(doc, 'Chapter 03 | Competitive Landscape');
-  y = drawSectionHeading(doc, 'Chapter 03 | 4 Karachi Rivals', 'Where Local Coffee Attention Leaks Today', CONTENT_TOP_Y);
+  y = drawSectionHeading(doc, 'Chapter 03 | 6 Karachi Rivals', 'Where Local Coffee & Lounge Attention Leaks Today', CONTENT_TOP_Y);
 
   COMPETITORS.forEach((rival, idx) => {
     const innerW = CONTENT_W - 10;
-    const bodyLineH = ptToLineMm(8.4, 1.36);
+    const bodyLineH = ptToLineMm(7.5, 1.28);
 
-    setFontStyle(doc, 'helvetica', 'italic', 8.4, COLOR_BRONZE);
+    setFontStyle(doc, 'helvetica', 'italic', 7.5, COLOR_BRONZE);
     const posLines = wrapLines(doc, rival.positioning, innerW);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_TERRACOTTA);
+    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_TERRACOTTA);
     const stealLines = wrapLines(doc, `Why they steal orders: ${rival.whyTheySteal}`, innerW);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_FOREST);
+    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_FOREST);
     const counterLines = wrapLines(doc, `Mercado counter strategy: ${rival.counterStrategy}`, innerW);
 
     const cardH =
-      8.5 +
-      posLines.length * 4.0 +
-      2.2 +
+      6.4 +
+      posLines.length * 3.4 +
+      1.1 +
       stealLines.length * bodyLineH +
-      2.0 +
+      1.1 +
       counterLines.length * bodyLineH +
-      4.8;
+      3.0;
 
     doc.setFillColor(COLOR_STONE[0], COLOR_STONE[1], COLOR_STONE[2]);
     doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
 
-    setFontStyle(doc, 'courier', 'bold', 8.2, COLOR_BRONZE);
-    doc.text(`0${idx + 1}`, MARGIN + 5, y + 6.8);
+    setFontStyle(doc, 'courier', 'bold', 7.6, COLOR_BRONZE);
+    doc.text(`0${idx + 1}`, MARGIN + 4.5, y + 5.2);
 
-    setFontStyle(doc, 'times', 'bold', 12.2, COLOR_FOREST);
-    doc.text(pdfSafe(rival.name), MARGIN + 13.5, y + 6.8);
+    setFontStyle(doc, 'times', 'bold', 10.8, COLOR_FOREST);
+    doc.text(pdfSafe(rival.name), MARGIN + 12.5, y + 5.2);
 
-    setFontStyle(doc, 'helvetica', 'italic', 8.4, COLOR_BRONZE);
-    let ry = drawLines(doc, posLines, MARGIN + 5, y + 12.0, 4.0) + 1.8;
+    setFontStyle(doc, 'helvetica', 'italic', 7.5, COLOR_BRONZE);
+    let ry = drawLines(doc, posLines, MARGIN + 4.5, y + 9.2, 3.4) + 1.0;
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_TERRACOTTA);
-    ry = drawLines(doc, stealLines, MARGIN + 5, ry, bodyLineH) + 1.8;
+    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_TERRACOTTA);
+    ry = drawLines(doc, stealLines, MARGIN + 4.5, ry, bodyLineH) + 1.0;
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_FOREST);
-    drawLines(doc, counterLines, MARGIN + 5, ry, bodyLineH);
+    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_FOREST);
+    drawLines(doc, counterLines, MARGIN + 4.5, ry, bodyLineH);
 
-    y += cardH + 4.0;
+    y += cardH + 2.6;
   });
 
   addPageFooter(doc, 4);

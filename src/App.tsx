@@ -45,7 +45,7 @@ import { shouldSkipIntro } from './utils/divePose';
 import { rexAudio } from './utils/audioEngine';
 import { downloadProposalPdfSync } from './utils/pdfGenerator';
 
-import heroEspressoImg from './assets/images/mercado_hero_espresso_1798043110305.jpg';
+import mercadoStorefrontImg from './assets/images/mercado_gmb_storefront.jpg';
 import cafeAmbienceImg from './assets/images/mercado_cafe_ambience_1798043112500.jpg';
 import signaturePairingImg from './assets/images/mercado_signature_pairing_1798043111198.jpg';
 
@@ -230,14 +230,14 @@ export default function App() {
               <div className="flex flex-col lg:col-span-5">
                 <div className="relative flex-1 overflow-hidden rounded-sm border border-[#093B32]/15 bg-[#093B32]">
                   <img
-                    src={heroEspressoImg}
-                    alt="Specialty barista pouring rosetta latte art into a deep green ceramic coffee cup"
+                    src={mercadoStorefrontImg}
+                    alt="Mercado Coffee Bar storefront and glass cafe facade at Plot 141, Block 14, Gulistan e Johar, Karachi"
                     referrerPolicy="no-referrer"
                     className="h-72 w-full object-cover sm:h-96 lg:h-full"
                   />
                 </div>
                 <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#7A522C]">
-                  Creative Direction Reference · Product Craft & Warm Lighting
+                  Mercado Coffee Bar · Gulistan e Johar Storefront (Google Business Profile)
                 </p>
               </div>
             </div>
@@ -328,7 +328,7 @@ export default function App() {
                 Chapter 02 · Brand Audit & The Revenue Leak
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                Protect what Mercado already built while fixing seven clear growth leaks
+                Protect what Mercado already built while fixing six clear growth leaks
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#093B32]/80">
                 These observations draw on Mercado’s visible digital footprint as of today. A complete Meta Business Suite and Instagram insights audit in Month 1 establishes verified baselines before scaling budgets.
@@ -423,7 +423,7 @@ export default function App() {
                   Chapter 03 · The Competitive Landscape
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                  Four local coffee rivals competing for Mercado’s exact audience
+                  Six Karachi coffee and lounge rivals competing for attention
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-[#093B32]/75">
@@ -431,7 +431,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {COMPETITORS.map((rival, idx) => (
                 <article
                   key={rival.id}

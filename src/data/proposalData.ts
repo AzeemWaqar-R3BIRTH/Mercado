@@ -190,17 +190,17 @@ export const HERO_HOOK = {
 export const WAITING_COSTS: PainOrGainCard[] = [
   {
     index: '01',
-    title: 'Inconsistent Visual Identity',
+    title: 'Reels Lag Behind Photo Craft',
     detail:
-      'Without unified creative direction and colour grading, every post looks borrowed from a different creator instead of unmistakably Mercado.',
-    impact: 'Lower brand recall across crowded feeds',
+      'While Mercado maintains a consistent visual identity in stills, reels lack matching video production craft, opening hooks, and direct CTAs.',
+    impact: 'Strong photos, low reel conversion',
   },
   {
     index: '02',
-    title: 'Dependency on Paid Collaborations',
+    title: 'Poor Reels Posting Consistency',
     detail:
-      'Relying heavily on influencer shoutouts creates short spikes that disappear the moment creators move to a rival coffee bar next week.',
-    impact: 'Renting attention instead of owning it',
+      'Irregular reel publishing breaks weekly organic momentum and leaves Mercado relying heavily on short lived influencer shoutouts.',
+    impact: 'Inconsistent reach and rented attention',
   },
   {
     index: '03',
@@ -223,15 +223,15 @@ export const IMMEDIATE_GAINS: PainOrGainCard[] = [
     index: '01',
     title: 'Owned Monthly Reel Engine',
     detail:
-      '12 professionally directed original reels and 8 artistic static creatives every month give Mercado roughly three unmistakable brand releases per week.',
-    impact: 'Self sustaining visual authority',
+      '12 professionally directed original reels with sharp opening hooks and clear CTAs give Mercado roughly three reliable brand releases every week.',
+    impact: 'Self sustaining reel cadence',
   },
   {
     index: '02',
-    title: 'Defined Cafe Positioning',
+    title: 'Video Matched to Photo Quality',
     detail:
-      'Consistent reel covers, typography, warm studio grading, and product storytelling turn casual scrollers into guests who recognize Mercado instantly.',
-    impact: 'Stronger premium price perception',
+      'Cinema lighting, pacing, and colour grading bring every reel up to Mercado’s already consistent visual identity and strong photo standards.',
+    impact: 'Unified motion and static authority',
   },
   {
     index: '03',
@@ -252,26 +252,24 @@ export const IMMEDIATE_GAINS: PainOrGainCard[] = [
 export const AUDIT_STRENGTHS: string[] = [
   'Established Instagram footprint with approximately 9,392 followers created in May 2025.',
   'Strong Gulistan e Johar Block 14 neighbourhood presence with extended 7:00 AM to 4:00 AM hours.',
+  'Consistent, recognizable visual identity and high photography quality already built across static posts.',
   'Early market awareness already seeded through Karachi food and lifestyle creator visits.',
   'Broad cafe and social experience ready to showcase beyond single cup takeaway.',
-  'High appeal visual category combining signature espresso craft, iced drinks, food, and evening ambience.',
 ];
 
 export const AUDIT_LEAKS: AuditComparisonRow[] = [
   {
-    area: 'Content quality',
-    assetOrObservation: 'Inconsistent video production quality across feed uploads.',
-    leakFixed: 'Professional monthly photography, videography, colour grading, and editing.',
+    area: 'Reels visual quality & hooks',
+    assetOrObservation:
+      'Video quality does not match photo quality, and reels lack opening hooks as well as clear CTAs.',
+    leakFixed:
+      'Studio videography matched to Mercado’s photo aesthetic, led by three second hooks and clear conversion CTAs.',
   },
   {
-    area: 'Brand identity',
-    assetOrObservation: 'Lack of visual and tonal consistency across content pieces.',
-    leakFixed: 'Unified creative direction, recognizable reel covers, and defined visual language.',
-  },
-  {
-    area: 'Posting frequency',
-    assetOrObservation: 'Limited original brand owned video content.',
-    leakFixed: '12 original reels plus 8 artistic static posts published on a disciplined monthly calendar.',
+    area: 'Reels posting consistency',
+    assetOrObservation: 'Poor posting consistency on reels slows organic feed reach and discovery.',
+    leakFixed:
+      '12 original reels plus 8 artistic static posts published on a disciplined monthly calendar.',
   },
   {
     area: 'Influencer marketing',
@@ -303,7 +301,7 @@ export const COMPETITORS: CompetitorItem[] = [
     whyTheySteal:
       'Clean specialty coffee presentation draws purists who judge credibility strictly on drink framing and cafe aesthetics.',
     counterStrategy:
-      'Showcase Mercado’s broader menu, plated food offerings, signature beverages, and complete late night cafe experience through refined storytelling.',
+      'Showcase Mercado’s broader menu, plated food offerings, signature beverages, and complete late night cafe experience through hook led storytelling.',
   },
   {
     id: 'loop',
@@ -315,22 +313,40 @@ export const COMPETITORS: CompetitorItem[] = [
       'Position Mercado as more than a quick takeaway stop by highlighting social evenings, comfortable seating, work sessions, and destination ambience.',
   },
   {
-    id: 'sugarlatte',
-    name: 'Sugar Latte',
-    positioning: 'Accessible flavoured coffee and casual dessert hangout',
+    id: 'lalounge',
+    name: 'LA Lounge',
+    positioning: 'Contemporary neighbourhood lounge and evening hangout near University Road',
     whyTheySteal:
-      'Approachable sweet beverage menu and casual vibe easily capture student groups browsing for spontaneous dessert meetups.',
+      'Draws local Gulshan and Johar evening groups looking for casual seating, late night hangouts, and social atmosphere.',
     counterStrategy:
-      'Elevate premium perception with disciplined colour grading, ingredient craft storytelling, and lifestyle led reels that justify full menu pricing.',
+      'Spotlight Mercado’s cleaner specialty coffee craft, glasshouse storefront, and curated late night experience until 4:00 AM.',
   },
   {
-    id: 'coffeewagera',
-    name: 'Coffee Wagera (Maskan & Gulshan)',
-    positioning: 'Bordering workspace cafe capturing freelancers and students',
+    id: 'casabistro',
+    name: 'Casa Bistro',
+    positioning: 'Open air rooftop bistro in Karachi blending coffee, desserts, and dining',
     whyTheySteal:
-      'Explicit free WiFi and workspace positioning near Maskan Chowrangi locks in daytime repeat visits and weekday seating hours.',
+      'Captures destination seekers chasing rooftop vibe, plated food, desserts, and shareable social reels across Karachi.',
     counterStrategy:
-      'Target Gulistan e Johar daytime remote workers and evening social tables with dedicated ambience content, local map visibility, and retargeting offers.',
+      'Deliver reels matching photography standards with bold opening hooks and clear CTAs to pull east Karachi crowds directly to Mercado.',
+  },
+  {
+    id: 'terraza',
+    name: 'Terraza',
+    positioning: 'Upscale coastal terrace restaurant and specialty coffee venue',
+    whyTheySteal:
+      'Polished lifestyle framing wins cafe hoppers willing to travel for scenic evening ambience and cohesive hospitality storytelling.',
+    counterStrategy:
+      'Maintain a consistent weekly reel calendar showcasing warm evening tables, crafted pours, and signature pairings right inside Johar.',
+  },
+  {
+    id: 'klay',
+    name: 'Klay',
+    positioning: 'Design led cafe and dining destination in Clifton, Pakistan',
+    whyTheySteal:
+      'High gloss architectural reels, influencer credibility, and strong video hooks capture aspirational food and coffee feeds.',
+    counterStrategy:
+      'Match motion quality to Mercado’s strong static brand identity using story led hooks, directional lighting, and structured conversion funnels.',
   },
 ];
 
@@ -350,13 +366,13 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     category: 'demand',
     classification: 'Demand & Content Engine',
     problemSolved:
-      'Irregular, creator dependent clips fragment visual recall and leave the weekly feed quiet.',
+      'Poor reel posting consistency, video craft trailing photo quality, and missing hooks or CTAs limit feed reach and visits.',
     execution:
-      '12 professionally shot, edited, and colour graded original reels every month covering product commercials, ambience, behind the scenes, trends, promotions, and community stories.',
+      '12 professionally shot, edited, and colour graded original reels every month built with opening three second hooks and clear conversion CTAs.',
     commercialOutcome:
-      'Builds an unmistakable owned video library publishing roughly three high craft reels every week.',
-    monthlyPricePkr: 60000,
-    deliverableSummary: '12 professionally produced original reels with hooks, captions, and custom covers',
+      'Builds an owned video library matching photo quality and publishing three consistent reels every week.',
+    monthlyPricePkr: 95000,
+    deliverableSummary: '12 professionally produced original reels with hooks, CTAs, captions, and covers',
     orbitAngleDeg: 0,
     orbitRadius: 4.5,
     heightOffset: 0.45,
@@ -372,12 +388,12 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     category: 'demand',
     classification: 'Visual Identity & Menu Showcase',
     problemSolved:
-      'Text heavy or mismatched graphics dilute premium perception when guests check the profile grid.',
+      'Strong visual identity still needs fresh monthly menu features and conversion messaging to pair alongside video.',
     execution:
       '8 artistic static posts monthly blending editorial product photography, menu highlights, pairing features, and disciplined typography.',
     commercialOutcome:
-      'Elevates grid cohesion so first time profile visitors immediately perceive Mercado as a standout Karachi coffee bar.',
-    monthlyPricePkr: 28000,
+      'Reinforces grid cohesion so first time profile visitors convert smoothly from curiosity to orders.',
+    monthlyPricePkr: 42000,
     deliverableSummary: '8 artistic static creative posts, menu features, and promotional designs',
     orbitAngleDeg: 45,
     orbitRadius: 4.5,
@@ -394,12 +410,12 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     category: 'demand',
     classification: 'On Site Production',
     problemSolved:
-      'Rushed phone clips fail to capture steam, espresso crema, plated textures, and evening warmth.',
+      'Reels shot casually fail to match Mercado’s polished photography lighting, textures, and evening atmosphere.',
     execution:
-      'Dedicated monthly on site photography and videography session guided by a pre approved shot list, lighting plan, and menu priorities.',
+      'Dedicated monthly on site photography and cinema video shoot guided by a pre approved shot list, hook script, and lighting plan.',
     commercialOutcome:
-      'Supplies a full month of crisp, reusable commercial assets for both organic feeds and Meta ad tests.',
-    monthlyPricePkr: 32000,
+      'Brings video production quality up to photo parity across organic reels and Meta ad tests.',
+    monthlyPricePkr: 52000,
     deliverableSummary: 'Monthly planned on site photo and video production shoot with lighting direction',
     orbitAngleDeg: 90,
     orbitRadius: 4.5,
@@ -416,13 +432,13 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     category: 'trust',
     classification: 'Identity & Differentiation',
     problemSolved:
-      'Without a unified visual language, followers scroll past Mercado without connecting the drink to the brand.',
+      'While Mercado’s visual identity is already consistent, motion reels need hook structures, CTA pacing, and colour matched execution.',
     execution:
-      'Defined colour grading LUTs, typography rules, recognizable reel cover frames, editing rhythm, and consistent brand tone of voice.',
+      'Align motion colour grading with Mercado’s established visual style, standardize opening hooks, CTA overlays, and monthly content calendars.',
     commercialOutcome:
-      'Positions Mercado above discount driven hangouts and defends higher average table spend.',
-    monthlyPricePkr: 22000,
-    deliverableSummary: 'Unified visual language, colour grading standards, covers, and monthly content calendar',
+      'Protects Mercado’s existing aesthetic equity while lifting video retention, profile visits, and direct bookings.',
+    monthlyPricePkr: 32000,
+    deliverableSummary: 'Hook and CTA frameworks, motion colour matching, covers, and monthly content calendar',
     orbitAngleDeg: 135,
     orbitRadius: 4.5,
     heightOffset: -0.1,
@@ -443,7 +459,7 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
       'Curate relevant Karachi food and lifestyle creators, define clear campaign briefs, assign trackable promo codes, and secure paid ad usage rights.',
     commercialOutcome:
       'Turns creator collaborations into an accountable amplification layer supporting Mercado’s own identity.',
-    monthlyPricePkr: 24000,
+    monthlyPricePkr: 34000,
     deliverableSummary: 'Karachi creator shortlisting, objective led briefs, promo codes, and repurposing strategy',
     orbitAngleDeg: 180,
     orbitRadius: 4.5,
@@ -465,7 +481,7 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
       'Initial Ads Manager audit followed by three tier campaign restructuring (Local Awareness, Consideration, Conversion) focused on Gulistan e Johar.',
     commercialOutcome:
       'Reallocates ad spend toward the highest returning creatives, audiences, directions, and WhatsApp enquiries.',
-    monthlyPricePkr: 36000,
+    monthlyPricePkr: 55000,
     deliverableSummary: 'Full Meta Ads audit, campaign restructuring, creative testing, and ongoing optimization',
     orbitAngleDeg: 225,
     orbitRadius: 4.5,
@@ -487,7 +503,7 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
       'Connects awareness reels, profile consideration assets, WhatsApp order prompts, promo codes, and warm audience retargeting sequences.',
     commercialOutcome:
       'Guides local discovery smoothly into measurable enquiries, repeat purchases, and tracked footfall.',
-    monthlyPricePkr: 20000,
+    monthlyPricePkr: 30000,
     deliverableSummary: 'Four stage sales funnel build, WhatsApp conversion flows, and retargeting audiences',
     orbitAngleDeg: 270,
     orbitRadius: 4.5,
@@ -506,11 +522,11 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     problemSolved:
       'Reporting only likes and follower gains hides whether digital effort actually grows café revenue.',
     execution:
-      'Consistent publishing, daily Instagram Stories for polls and reposts, comment engagement, and executive monthly KPI reports aligned with POS data.',
+      'Consistent reel and feed publishing, daily Instagram Stories for polls and reposts, comment engagement, and executive monthly KPI reports aligned with POS data.',
     commercialOutcome:
       'Gives ownership clear visibility into reach, cost per result, enquiries, and next month’s action plan.',
-    monthlyPricePkr: 18000,
-    deliverableSummary: 'Daily stories cadence, publishing management, community care, and KPI reporting',
+    monthlyPricePkr: 25000,
+    deliverableSummary: 'Consistent publishing cadence, daily stories, community care, and KPI reporting',
     orbitAngleDeg: 315,
     orbitRadius: 4.5,
     heightOffset: -0.15,
@@ -664,12 +680,12 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phase: 'Phase 01',
     window: 'Months 1 to 2',
-    title: 'Audit, Foundation & Visual Direction',
+    title: 'Audit, Reel Craft & Posting Foundation',
     objective:
-      'Understand the existing marketing baseline, establish Mercado’s unmistakable visual identity, and rebuild the ad account.',
+      'Benchmark current performance, bring reel video quality up to photo standards with clear hooks and CTAs, and rebuild the ad account.',
     actions: [
       'Complete Instagram insights, competitor benchmarking, and Meta Ads Manager audit.',
-      'Lock colour grading, reel cover templates, typography, and monthly content calendar.',
+      'Align reel grading with Mercado’s existing photo identity and lock hook, CTA, and publishing schedules.',
       'Execute professional content shoots delivering 12 original reels and 8 static posts monthly.',
       'Restructure ad campaigns and launch initial creative, hook, and Gulistan e Johar audience tests.',
     ],
