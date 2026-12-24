@@ -20,8 +20,9 @@ test('branded PDF outputs 9 balanced pages with embedded logo, links, and exact 
   assert.ok(binary.includes(AGENCY.phoneHref), 'expected clickable tel link');
   assert.ok(binary.includes(AGENCY.websiteUrl), 'expected clickable website link');
   assert.ok(binary.includes(CLIENT.instagramUrl), 'expected clickable Instagram link');
-  // Synced Chapter 01 hook & Chapter 08 pricing
+  // Synced Chapter 01 hook, Chapter 06 Meta ad tiers & Chapter 08 pricing
   assert.ok(binary.includes('9,392 followers'), 'expected Ch 01 hook text');
+  assert.ok(binary.includes('Conversion & Action'), 'expected all 3 Meta ad tiers on Page 7');
   assert.ok(binary.includes(formatPkr(TOTAL_MONTHLY_RETAINER_PKR)), 'expected exact Ch 08 retainer total');
   assert.ok(binary.includes(HERO_HOOK.eyebrow.slice(0, 10).toUpperCase()), 'expected Ch 01 eyebrow');
 });

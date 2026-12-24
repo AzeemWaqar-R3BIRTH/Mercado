@@ -297,15 +297,6 @@ export const AUDIT_LEAKS: AuditComparisonRow[] = [
 
 export const COMPETITORS: CompetitorItem[] = [
   {
-    id: 'mamasako',
-    name: 'Mamasako Coffee & Cookie',
-    positioning: 'Hero pairing cafe built around coffee and signature cookies',
-    whyTheySteal:
-      'Strong product identity, memorable promotional concepts, and tight neighbourhood recall make guests think of them first for sweet coffee runs.',
-    counterStrategy:
-      'Develop signature Mercado drink and food pairings supported by distinctive seasonal campaigns and consistent commercial videography.',
-  },
-  {
     id: 'drop',
     name: 'Drop Coffee Bar',
     positioning: 'Beverage focused specialty coffee bar with local pull',

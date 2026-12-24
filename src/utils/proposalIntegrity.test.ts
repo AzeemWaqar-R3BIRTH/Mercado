@@ -36,9 +36,10 @@ function assertNoDashes(label: string, text: string) {
   );
 }
 
-test('proposal structure contains exactly 8 chapters, 5 rivals, and exact monthly sum', () => {
+test('proposal structure contains exactly 8 chapters, 4 rivals, and exact monthly sum', () => {
   assert.equal(CHAPTER_NAV.length, 8);
-  assert.equal(COMPETITORS.length, 5);
+  assert.equal(COMPETITORS.length, 4);
+  assert.equal(COMPETITORS.some((r) => /mamasako/i.test(`${r.id} ${r.name}`)), false);
   assert.equal(GROWTH_SERVICES.length, 8);
 
   const computedSum = GROWTH_SERVICES.reduce((sum, s) => sum + s.monthlyPricePkr, 0);

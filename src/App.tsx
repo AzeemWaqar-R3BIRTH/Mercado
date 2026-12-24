@@ -423,7 +423,7 @@ export default function App() {
                   Chapter 03 · The Competitive Landscape
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                  Five local coffee rivals competing for Mercado’s exact audience
+                  Four local coffee rivals competing for Mercado’s exact audience
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-[#093B32]/75">
@@ -431,7 +431,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
               {COMPETITORS.map((rival, idx) => (
                 <article
                   key={rival.id}
@@ -466,56 +466,61 @@ export default function App() {
                   </div>
                 </article>
               ))}
+            </div>
 
-              {/* Sixth summary card highlighting 3 Differentiation Rules */}
-              <div
-                data-cursor-theme="dark"
-                className="flex flex-col justify-between rounded-sm bg-[#093B32] p-6 text-[#FAF8F4]"
-              >
+            {/* Fifth summary showcase highlighting 3 Differentiation Rules */}
+            <div
+              data-cursor-theme="dark"
+              className="mt-5 rounded-sm bg-[#093B32] p-6 sm:p-8 text-[#FAF8F4]"
+            >
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#FAF8F4]/15 pb-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFCA28]">
                     Differentiation Thesis
                   </p>
-                  <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
+                  <h3 className="mt-2 font-display text-2xl font-medium leading-snug">
                     Three lanes where Mercado pulls permanently ahead
                   </h3>
-                  <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#FAF8F4]/88">
-                    <li className="border-t border-[#FAF8F4]/15 pt-3">
-                      <strong className="text-[#FFCA28]">Visual Differentiation:</strong> A signature visual rhythm recognizable before the caption loads.
-                    </li>
-                    <li className="border-t border-[#FAF8F4]/15 pt-3">
-                      <strong className="text-[#FFCA28]">Product Differentiation:</strong> Hero drink and food pairings built for repeat orders and shares.
-                    </li>
-                    <li className="border-t border-[#FAF8F4]/15 pt-3">
-                      <strong className="text-[#FFCA28]">Experience Marketing:</strong> Reasons to visit Mercado beyond buying one cup of coffee.
-                    </li>
-                  </ul>
                 </div>
               </div>
+              <ul className="mt-5 grid gap-5 md:grid-cols-3 text-sm leading-relaxed text-[#FAF8F4]/88">
+                <li>
+                  <strong className="block text-[#FFCA28]">Visual Differentiation</strong>
+                  <span className="mt-1 block">A signature visual rhythm recognizable before the caption loads.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#FFCA28]">Product Differentiation</strong>
+                  <span className="mt-1 block">Hero drink and food pairings built for repeat orders and shares.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#FFCA28]">Experience Marketing</strong>
+                  <span className="mt-1 block">Reasons to visit Mercado beyond buying one cup of coffee.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* CHAPTER 04 · CORE GROWTH ARCHITECTURE (Warm Stone Paper + 3D Stage) */}
+        {/* CHAPTER 04 · CORE GROWTH ARCHITECTURE (Warm Stone Paper + Interactive 2D Map) */}
         <section
           id="chapter-04"
           data-cursor-theme="light"
-          className="section-band-stone py-16 sm:py-20 lg:py-24"
+          className="section-band-stone py-12 sm:py-16 lg:py-20"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
                 Chapter 04 · Core Growth Architecture
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                Eight connected growth stations orbiting Mercado’s brand core
+              <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium leading-[1.12] text-[#093B32]">
+                Eight connected growth stations mapped around Mercado’s brand core
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#093B32]/80">
-                Inspect how content production, creative direction, creator collaborations, Meta ads, sales funnels, and KPI reporting link together into one operating system. Select any station or filter lens below.
+              <p className="mt-3 text-sm leading-relaxed text-[#093B32]/80 sm:text-base">
+                Explore how content production, creative direction, creator collaborations, Meta ads, sales funnels, and KPI reporting connect in an interactive 2D blueprint. Select any station or filter lens below.
               </p>
             </div>
 
-            <div className="mt-9">
+            <div className="mt-7">
               <GrowthExplorer
                 soundEnabled={soundEnabled}
                 onToggleSound={handleToggleSound}
