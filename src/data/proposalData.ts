@@ -161,20 +161,19 @@ export const CLIENT: ClientInfo = {
 export const CHAPTER_NAV: ChapterNavItem[] = [
   { id: 'chapter-01', number: '01', label: 'Overview', title: 'The Production Gap' },
   { id: 'chapter-02', number: '02', label: 'Audit', title: 'Visual & Production Audit' },
-  { id: 'chapter-03', number: '03', label: 'Benchmarks', title: 'Visual Benchmark Landscape' },
-  { id: 'chapter-04', number: '04', label: 'Pipeline', title: 'Production Architecture' },
-  { id: 'chapter-05', number: '05', label: 'Pre Prod', title: 'Pre Production & Shoot Blueprint' },
-  { id: 'chapter-06', number: '06', label: 'Capture', title: 'Video Production & Photography' },
-  { id: 'chapter-07', number: '07', label: 'Post Prod', title: 'Post Production & Delivery Standards' },
-  { id: 'chapter-08', number: '08', label: 'Investment', title: 'Investment & Production Booking' },
+  { id: 'chapter-03', number: '03', label: 'Pipeline', title: 'Production Architecture' },
+  { id: 'chapter-04', number: '04', label: 'Capture', title: 'Video Production & Photography' },
+  { id: 'chapter-05', number: '05', label: 'Timeline', title: 'Six Month Cycle & Checklist' },
+  { id: 'chapter-06', number: '06', label: 'Investment', title: 'Investment & Production Booking' },
 ];
 
 export const HEADER_NAV_IDS = [
   'chapter-01',
+  'chapter-02',
   'chapter-03',
   'chapter-04',
+  'chapter-05',
   'chapter-06',
-  'chapter-08',
 ];
 
 export const HERO_HOOK = {
@@ -230,14 +229,14 @@ export const IMMEDIATE_GAINS: PainOrGainCard[] = [
     index: '02',
     title: 'High Quality Video Production',
     detail:
-      '12 professionally filmed original reels every month capturing espresso pours, chilled glassware, plating, and warm late night ambience.',
+      '12 professionally filmed original reels every month.',
     impact: 'Video matched to photo standards',
   },
   {
     index: '03',
     title: 'Editorial Product Photography',
     detail:
-      '25 polished high resolution product stills every month showcasing signature drinks, plated food, desserts, and café atmosphere.',
+      '10 polished high resolution product stills every month showcasing signature drinks, plated food, desserts, and café atmosphere.',
     impact: 'Crisp menu and showcase library',
   },
   {
@@ -277,7 +276,7 @@ export const AUDIT_LEAKS: AuditComparisonRow[] = [
     assetOrObservation:
       'New seasonal drinks, food pairings, and late night tables need steady, studio lit high resolution photo updates.',
     leakFixed:
-      'Dedicated monthly product photography delivering 25 professionally lit, colour accurate, and retouched master stills.',
+      'Dedicated monthly product photography delivering 10 polished high resolution product stills every month showcasing signature drinks, plated food, desserts, and café atmosphere.',
   },
   {
     area: 'Post production finishing',
@@ -285,63 +284,6 @@ export const AUDIT_LEAKS: AuditComparisonRow[] = [
       'Rough edits lack colour matched grading, layered café sound design, clean motion typography, and refined mastering.',
     leakFixed:
       'Full post production pipeline covering editing, grading, sound design, hook/CTA titles, reel covers, and photo retouching.',
-  },
-];
-
-export const COMPETITORS: CompetitorItem[] = [
-  {
-    id: 'drop',
-    name: 'Drop Coffee Bar',
-    positioning: 'Beverage focused specialty coffee bar with clean drink framing',
-    whyTheySteal:
-      'Crisp close up shots of pours and minimalist lighting immediately communicate specialty craft on screen.',
-    counterStrategy:
-      'Film Mercado’s signature pours, plated food, and interior warmth with thoughtful lighting and close up detail.',
-  },
-  {
-    id: 'loop',
-    name: 'Loop Coffee Co.',
-    positioning: 'Modern grab and go specialty identity',
-    whyTheySteal:
-      'Snappy video cuts and punchy opening frames capture attention quickly on mobile screens.',
-    counterStrategy:
-      'Pair strong opening hooks and brisk editing with richer glasshouse ambience and plated hospitality.',
-  },
-  {
-    id: 'lalounge',
-    name: 'LA Lounge',
-    positioning: 'Contemporary neighbourhood lounge and evening hangout near University Road',
-    whyTheySteal:
-      'Evening crowd footage and moody lighting capture late night Gulshan and Johar hangout appeal.',
-    counterStrategy:
-      'Capture Mercado’s evening glow until 4:00 AM with clear, warm, inviting night visuals.',
-  },
-  {
-    id: 'casabistro',
-    name: 'Casa Bistro',
-    positioning: 'Open air rooftop bistro in Karachi blending coffee, desserts, and dining',
-    whyTheySteal:
-      'Polished dish reveals, sunset lighting, and graceful dessert footage make their food look elevated.',
-    counterStrategy:
-      'Deliver styled product photography and smooth beverage pours framed specifically around signature food pairings.',
-  },
-  {
-    id: 'terraza',
-    name: 'Terraza',
-    positioning: 'Upscale coastal terrace restaurant and specialty coffee venue',
-    whyTheySteal:
-      'Cohesive hospitality visuals and warm, balanced tones make every frame feel calm and editorial.',
-    counterStrategy:
-      'Keep colours cohesive across every video so reels match the exact polish of Mercado’s existing still photos.',
-  },
-  {
-    id: 'klay',
-    name: 'Klay',
-    positioning: 'Design led cafe and dining destination in Clifton, Pakistan',
-    whyTheySteal:
-      'Smooth interior movement, crisp sound, and clear opening hooks lift perceived dining quality.',
-    counterStrategy:
-      'Use disciplined shoot planning and clean finishing to highlight Mercado’s textures, space, and craft.',
   },
 ];
 
@@ -407,11 +349,11 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     problemSolved:
       'New menu additions, seasonal drinks, desserts, and table scenes need continuous high quality commercial stills.',
     execution:
-      'Dedicated lighting and tabletop styling capturing 25 polished product, beverage, plated dish, and café atmosphere photographs monthly.',
+      'Dedicated lighting and tabletop styling delivering 10 polished high resolution product stills every month.',
     commercialOutcome:
       'Supplies crisp, true to colour photography ready for digital showcases, printed menus, and visual displays.',
     monthlyPricePkr: 35000,
-    deliverableSummary: 'Monthly on site shoot delivering 25 polished product and menu photographs',
+    deliverableSummary: 'Monthly on site shoot delivering 10 polished high resolution product stills every month',
     orbitAngleDeg: 180,
     orbitRadius: 4.5,
     heightOffset: -0.15,
@@ -452,42 +394,6 @@ export function formatPkr(amount: number): string {
   return `PKR ${amount.toLocaleString('en-US')}`;
 }
 
-export const SEARCH_CONVERSION_PILLARS: PillarCard[] = [
-  {
-    number: '01',
-    title: 'Creative Briefs, Scripts & Hooks',
-    summary:
-      'Every video is planned on paper before shoot day so reels grab attention quickly and clearly.',
-    points: [
-      'Monthly shot list organizing every planned video reel and product photograph.',
-      'Opening visual and text hooks tailored to each signature drink or dish.',
-      'Clear closing CTA prompts built directly into the story of each reel.',
-    ],
-  },
-  {
-    number: '02',
-    title: 'Look, Styling & Props',
-    summary:
-      'Thoughtful composition and warm lighting keep video scenes true to Mercado’s existing photo look.',
-    points: [
-      'Balanced, inviting lighting plans suited to both daytime pours and evening seating.',
-      'Glassware, garnish, ceramic, and table styling checklists aligned with cafe aesthetics.',
-      'Ordered plating sequence so drinks and dishes are captured fresh and crisp.',
-    ],
-  },
-  {
-    number: '03',
-    title: 'Shoot Scheduling & Readiness',
-    summary:
-      'Clear shoot schedules protect daily café operations while giving our team calm time to capture every frame.',
-    points: [
-      'Daytime and evening shoot slots arranged smoothly around Plot 141 Block 14 footfall.',
-      'Full team and styling readiness confirmed before arriving on site.',
-      'Simple live preview checks so Mercado approves the look as we shoot.',
-    ],
-  },
-];
-
 export const BUZZ_PILLARS: PillarCard[] = [
   {
     number: '01',
@@ -503,10 +409,10 @@ export const BUZZ_PILLARS: PillarCard[] = [
     number: '02',
     title: 'Editorial Product Photography',
     summary:
-      'Well lit still photography capturing rich coffee texture, condensation, pastries, and curated plating.',
+      '10 polished high resolution product stills every month showcasing signature drinks, plated food, desserts, and café atmosphere.',
     points: [
-      '25 polished product photographs delivered every month for digital and menu use.',
       'Careful framing checks so every beverage and plate stays true to Mercado’s style.',
+      'Balanced, true to colour lighting ready for both digital use and printed menus.',
     ],
   },
   {
@@ -535,7 +441,7 @@ export const SALES_FUNNEL: FunnelStage[] = [
     stage: 'Video Capture',
     headline: 'On Site Video Shoot',
     description:
-      'Dedicated filming block capturing pours, plated textures, barista craft, storefront, and evening ambience.',
+      'Dedicated filming block capturing 12 original vertical reels across the cafe.',
     example: 'Smooth signature latte pour and warm dusk table scenes captured in one calm session.',
   },
   {
@@ -544,7 +450,7 @@ export const SALES_FUNNEL: FunnelStage[] = [
     headline: 'On Site Stills Shoot',
     description:
       'Styled setup capturing hero beverages, desserts, food pairings, and clean tabletop frames.',
-    example: '25 crisp product frames reviewed on site for framing and polish.',
+    example: '10 polished product stills reviewed on site for framing and finish.',
   },
   {
     step: '04',
@@ -595,61 +501,13 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   },
 ];
 
-export const ACCOUNTABILITY_PILLARS: PillarCard[] = [
-  {
-    number: '01',
-    title: 'Pre Production Readiness',
-    summary: 'Every shoot arrives prepared with signed off shot lists, hooks, and styling notes.',
-    points: [
-      'Creative brief and shot list shared ahead of every shoot day.',
-      'Clear look direction aligned with Mercado’s consistent visual palette.',
-    ],
-  },
-  {
-    number: '02',
-    title: 'On Set Capture Care',
-    summary: 'Dedicated video and still photography executed smoothly inside café hours.',
-    points: [
-      'Thoughtful lighting and framing instead of rushed casual clips.',
-      'Quick on site review checks ensuring drinks and plates look their best.',
-    ],
-  },
-  {
-    number: '03',
-    title: 'Post Production Finishing',
-    summary: 'Careful editing, colour matching, retouching, and revision rounds until every deliverable shines.',
-    points: [
-      'Consistent colours matched directly to Mercado’s existing photo identity.',
-      'Two structured revision rounds per batch included before final delivery.',
-    ],
-  },
-];
-
 export const KPI_MATRIX: KpiRow[] = [
   { category: 'Monthly Video Reels', indicators: '12 edited vertical reels with hooks, CTAs, and covers' },
-  { category: 'Product Photography', indicators: '25 polished, true to colour product photographs' },
+  { category: 'Product Photography', indicators: '10 polished high resolution product stills every month' },
   { category: 'Pre Production Pack', indicators: 'Scripts, hook lines, shot lists, and shoot schedule' },
   { category: 'Colour Consistency', indicators: 'Cohesive editing matched to Mercado’s existing photo look' },
   { category: 'Sound & Captions', indicators: 'Clean café audio balance, smooth pacing, and clear captions' },
   { category: 'Delivery & Turnaround', indicators: 'First rough cuts in 5 business days; finals neatly organized' },
-];
-
-export const OPTIONAL_ADDONS: OptionalAddOn[] = [
-  {
-    title: 'Extended Menu & Food Styling Day',
-    note: 'Full extra day dedicated to seasonal desserts, sandwiches, and specialty menu photography with food stylist.',
-    scope: 'Custom quotation required',
-  },
-  {
-    title: 'Additional On Site Video Production Day',
-    note: 'Extra filming shift adding supplementary cinema reels, hero beverage commercials, or extended night coverage.',
-    scope: 'Custom quotation required',
-  },
-  {
-    title: 'Twilight Exterior & Architectural Film',
-    note: 'Extended storefront, glasshouse interior, and drone architectural production package captured at golden hour.',
-    scope: 'Custom quotation required',
-  },
 ];
 
 export const CLIENT_RESPONSIBILITIES: string[] = [

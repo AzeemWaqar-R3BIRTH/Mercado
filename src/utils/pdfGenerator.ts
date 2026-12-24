@@ -1,6 +1,5 @@
 import { jsPDF } from 'jspdf';
 import {
-  ACCOUNTABILITY_PILLARS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -8,16 +7,13 @@ import {
   CHAPTER_NAV,
   CLIENT,
   CLIENT_RESPONSIBILITIES,
-  COMPETITORS,
   formatPkr,
   GROWTH_SERVICES,
   HERO_HOOK,
   IMMEDIATE_GAINS,
   KPI_MATRIX,
-  OPTIONAL_ADDONS,
   ROADMAP_PHASES,
   SALES_FUNNEL,
-  SEARCH_CONVERSION_PILLARS,
   TOTAL_MONTHLY_RETAINER_PKR,
   WAITING_COSTS,
 } from '../data/proposalData';
@@ -32,7 +28,7 @@ const FOOTER_RULE_Y = PAGE_H - 15;
 const CONTENT_TOP_Y = 28;
 const CONTENT_BOTTOM_Y = FOOTER_RULE_Y - 5; // strict safety clearance above footer line
 
-const TOTAL_PAGES_LABEL = '9';
+const TOTAL_PAGES_LABEL = '7';
 
 const COLOR_FOREST: [number, number, number] = [9, 59, 50];
 const COLOR_IVORY: [number, number, number] = [250, 248, 244];
@@ -231,7 +227,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   setFontStyle(doc, 'helvetica', 'bold', 7.8, COLOR_GOLD);
   doc.text('PROPOSAL CHAPTERS   |   CLICK ANY CHAPTER TO JUMP', MARGIN, 146);
 
-  const chapterPages = [2, 3, 4, 5, 6, 7, 8, 9];
+  const chapterPages = [2, 3, 4, 5, 6, 7];
   let tocY = 158;
   CHAPTER_NAV.forEach((chapter, idx) => {
     const targetPage = chapterPages[idx];
@@ -402,155 +398,55 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 3);
 
   // =========================================================================
-  // PAGE 4: Chapter 03 · Competitive Landscape (All 6 Rivals)
+  // PAGE 4: Chapter 03 · Production Architecture (Zero Pricing!)
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 03 | Visual Benchmark Landscape');
-  y = drawSectionHeading(doc, 'Chapter 03 | 6 Karachi Benchmarks', 'Visual Craft Standards Across Local Coffee & Lounge Venues', CONTENT_TOP_Y);
-
-  COMPETITORS.forEach((rival, idx) => {
-    const innerW = CONTENT_W - 10;
-    const bodyLineH = ptToLineMm(7.5, 1.28);
-
-    setFontStyle(doc, 'helvetica', 'italic', 7.5, COLOR_BRONZE);
-    const posLines = wrapLines(doc, rival.positioning, innerW);
-
-    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_TERRACOTTA);
-    const stealLines = wrapLines(doc, `What stands out on screen: ${rival.whyTheySteal}`, innerW);
-
-    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_FOREST);
-    const counterLines = wrapLines(doc, `Mercado production response: ${rival.counterStrategy}`, innerW);
-
-    const cardH =
-      6.4 +
-      posLines.length * 3.4 +
-      1.1 +
-      stealLines.length * bodyLineH +
-      1.1 +
-      counterLines.length * bodyLineH +
-      3.0;
-
-    doc.setFillColor(COLOR_STONE[0], COLOR_STONE[1], COLOR_STONE[2]);
-    doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
-
-    setFontStyle(doc, 'courier', 'bold', 7.6, COLOR_BRONZE);
-    doc.text(`0${idx + 1}`, MARGIN + 4.5, y + 5.2);
-
-    setFontStyle(doc, 'times', 'bold', 10.8, COLOR_FOREST);
-    doc.text(pdfSafe(rival.name), MARGIN + 12.5, y + 5.2);
-
-    setFontStyle(doc, 'helvetica', 'italic', 7.5, COLOR_BRONZE);
-    let ry = drawLines(doc, posLines, MARGIN + 4.5, y + 9.2, 3.4) + 1.0;
-
-    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_TERRACOTTA);
-    ry = drawLines(doc, stealLines, MARGIN + 4.5, ry, bodyLineH) + 1.0;
-
-    setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_FOREST);
-    drawLines(doc, counterLines, MARGIN + 4.5, ry, bodyLineH);
-
-    y += cardH + 2.6;
-  });
-
-  addPageFooter(doc, 4);
-
-  // =========================================================================
-  // PAGE 5: Chapter 04 · Production Architecture (Zero Pricing!)
-  // =========================================================================
-  doc.addPage();
-  fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 04 | Production Architecture');
-  y = drawSectionHeading(doc, 'Chapter 04 | 4 Production Stages', 'One Connected Studio Pipeline Around Mercado', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 03 | Production Architecture');
+  y = drawSectionHeading(doc, 'Chapter 03 | 4 Production Stages', 'One Connected Studio Pipeline Around Mercado', CONTENT_TOP_Y);
 
   GROWTH_SERVICES.forEach((service) => {
     const innerW = CONTENT_W - 10;
-    const bodyLineH = ptToLineMm(8.1, 1.32);
+    const bodyLineH = ptToLineMm(8.4, 1.36);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.1, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
     const bodyLines = wrapLines(
       doc,
       `${service.execution} Outcome: ${service.commercialOutcome}`,
       innerW,
     );
-    const cardH = 5.4 + 5.2 + bodyLines.length * bodyLineH + 3.8;
-
-    doc.setFillColor(COLOR_IVORY[0], COLOR_IVORY[1], COLOR_IVORY[2]);
-    doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
-    doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
-    doc.rect(MARGIN, y, 0.9, cardH, 'F');
-
-    setFontStyle(doc, 'courier', 'bold', 7.4, COLOR_BRONZE);
-    doc.text(
-      pdfSafe(`${service.number}  |  ${service.classification.toUpperCase()}`),
-      MARGIN + 5,
-      y + 5.2,
-    );
-
-    setFontStyle(doc, 'times', 'bold', 11.2, COLOR_FOREST);
-    doc.text(pdfSafe(service.title), MARGIN + 5, y + 10.2);
-
-    setFontStyle(doc, 'helvetica', 'normal', 8.1, COLOR_BODY);
-    drawLines(doc, bodyLines, MARGIN + 5, y + 14.8, bodyLineH);
-
-    y += cardH + 2.8;
-  });
-
-  addPageFooter(doc, 5);
-
-  // =========================================================================
-  // PAGE 6: Chapter 05 · Pre Production & Shoot Blueprint
-  // =========================================================================
-  doc.addPage();
-  fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 05 | Pre Production Blueprint');
-  y = drawSectionHeading(doc, 'Chapter 05 | Pre Production', 'Locking Every Hook, Lighting Plot & Shot Before Roll', CONTENT_TOP_Y);
-
-  SEARCH_CONVERSION_PILLARS.forEach((pillar) => {
-    const innerW = CONTENT_W - 14;
-    const sumLineH = ptToLineMm(9.4, 1.38);
-    const ptLineH = ptToLineMm(9.0, 1.36);
-
-    setFontStyle(doc, 'helvetica', 'normal', 9.4, COLOR_BODY);
-    const sumLines = wrapLines(doc, pillar.summary, innerW);
-
-    setFontStyle(doc, 'helvetica', 'normal', 9.0, COLOR_BODY);
-    const wrappedPoints = pillar.points.map((pt) => wrapLines(doc, pt, innerW - 5));
-    const pointsTotalH = wrappedPoints.reduce((acc, lines) => acc + lines.length * ptLineH + 2.6, 0);
-
-    const cardH = 8.5 + 8.0 + sumLines.length * sumLineH + 4.5 + pointsTotalH + 5.0;
+    const cardH = 6.2 + 5.8 + bodyLines.length * bodyLineH + 4.8;
 
     doc.setFillColor(COLOR_STONE[0], COLOR_STONE[1], COLOR_STONE[2]);
     doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
-    doc.setFillColor(COLOR_BRONZE[0], COLOR_BRONZE[1], COLOR_BRONZE[2]);
-    doc.rect(MARGIN, y, 1.1, cardH, 'F');
+    doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
+    doc.rect(MARGIN, y, 1.0, cardH, 'F');
 
-    setFontStyle(doc, 'courier', 'bold', 8.5, COLOR_BRONZE);
-    doc.text(`PILLAR ${pillar.number}`, MARGIN + 7, y + 8.2);
+    setFontStyle(doc, 'courier', 'bold', 7.8, COLOR_BRONZE);
+    doc.text(
+      pdfSafe(`${service.number}  |  ${service.classification.toUpperCase()}`),
+      MARGIN + 5.5,
+      y + 5.8,
+    );
 
-    setFontStyle(doc, 'times', 'bold', 14, COLOR_FOREST);
-    doc.text(pdfSafe(pillar.title), MARGIN + 7, y + 15.8);
+    setFontStyle(doc, 'times', 'bold', 12.0, COLOR_FOREST);
+    doc.text(pdfSafe(service.title), MARGIN + 5.5, y + 11.4);
 
-    setFontStyle(doc, 'helvetica', 'normal', 9.4, COLOR_BODY);
-    let py = drawLines(doc, sumLines, MARGIN + 7, y + 23.0, sumLineH) + 3.8;
+    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
+    drawLines(doc, bodyLines, MARGIN + 5.5, y + 16.4, bodyLineH);
 
-    setFontStyle(doc, 'helvetica', 'normal', 9.0, COLOR_BODY);
-    wrappedPoints.forEach((lines) => {
-      drawBulletDot(doc, MARGIN + 8.5, py, COLOR_BRONZE, 0.7);
-      py = drawLines(doc, lines, MARGIN + 12, py, ptLineH) + 2.4;
-    });
-
-    y += cardH + 6.5;
+    y += cardH + 5.0;
   });
 
-  addPageFooter(doc, 6);
+  addPageFooter(doc, 4);
 
   // =========================================================================
-  // PAGE 7: Chapter 06 · Video Production & Product Photography
+  // PAGE 5: Chapter 04 · Video Production & Product Photography
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 06 | Video & Photography');
-  y = drawSectionHeading(doc, 'Chapter 06 | On Site Capture', 'Video Production, Product Photography & 4 Stage Workflow', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 04 | Video & Photography');
+  y = drawSectionHeading(doc, 'Chapter 04 | On Site Capture', 'Video Production, Product Photography & 4 Stage Workflow', CONTENT_TOP_Y);
 
   BUZZ_PILLARS.forEach((p) => {
     setFontStyle(doc, 'times', 'bold', 11.4, COLOR_FOREST);
@@ -586,100 +482,91 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     y += cardH + 4.8;
   });
 
-  addPageFooter(doc, 7);
+  addPageFooter(doc, 5);
 
   // =========================================================================
-  // PAGE 8: Chapter 07 · Post Production & Delivery Standards
+  // PAGE 6: Chapter 05 · Six Month Production Cycle & Delivery Checklist
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 07 | Post Production');
-  y = drawSectionHeading(doc, 'Chapter 07 | Post Production & Cycle', 'From Raw Camera Capture to Finished Master Archive', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 05 | Six Month Cycle');
+  y = drawSectionHeading(doc, 'Chapter 05 | Cycle & Checklist', 'A Disciplined Six Month Production Cycle', CONTENT_TOP_Y);
 
   ROADMAP_PHASES.forEach((phase) => {
     const innerW = CONTENT_W - 12;
-    const objLineH = ptToLineMm(8.3, 1.32);
-    const actLineH = ptToLineMm(8.0, 1.32);
+    const objLineH = ptToLineMm(8.8, 1.36);
+    const actLineH = ptToLineMm(8.5, 1.34);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.3, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.8, COLOR_BODY);
     const objLines = wrapLines(doc, phase.objective, innerW);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.5, COLOR_BODY);
     const actWrapped = phase.actions.slice(0, 3).map((act) => wrapLines(doc, act, innerW - 6));
-    const actsH = actWrapped.reduce((sum, lines) => sum + lines.length * actLineH + 1.4, 0);
+    const actsH = actWrapped.reduce((sum, lines) => sum + lines.length * actLineH + 1.8, 0);
 
-    const cardH = 6.2 + 6.8 + objLines.length * objLineH + 2.8 + actsH + 3.8;
+    const cardH = 6.8 + 7.2 + objLines.length * objLineH + 3.2 + actsH + 4.6;
 
     doc.setFillColor(COLOR_STONE[0], COLOR_STONE[1], COLOR_STONE[2]);
     doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
     doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
     doc.rect(MARGIN, y, 1.0, cardH, 'F');
 
-    setFontStyle(doc, 'courier', 'bold', 7.6, COLOR_BRONZE);
+    setFontStyle(doc, 'courier', 'bold', 7.8, COLOR_BRONZE);
     doc.text(
       pdfSafe(`${phase.phase.toUpperCase()}  |  ${phase.window.toUpperCase()}`),
       MARGIN + 5.5,
-      y + 6.2,
+      y + 6.4,
     );
 
-    setFontStyle(doc, 'times', 'bold', 12.2, COLOR_FOREST);
-    doc.text(pdfSafe(phase.title), MARGIN + 5.5, y + 12.6);
+    setFontStyle(doc, 'times', 'bold', 12.6, COLOR_FOREST);
+    doc.text(pdfSafe(phase.title), MARGIN + 5.5, y + 13.0);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.3, COLOR_BODY);
-    let ay = drawLines(doc, objLines, MARGIN + 5.5, y + 18.0, objLineH) + 2.2;
+    setFontStyle(doc, 'helvetica', 'normal', 8.8, COLOR_BODY);
+    let ay = drawLines(doc, objLines, MARGIN + 5.5, y + 18.8, objLineH) + 2.6;
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.5, COLOR_BODY);
     actWrapped.forEach((lines) => {
       drawBulletDot(doc, MARGIN + 7.2, ay, COLOR_BRONZE, 0.58);
-      ay = drawLines(doc, lines, MARGIN + 10.2, ay, actLineH) + 1.4;
+      ay = drawLines(doc, lines, MARGIN + 10.2, ay, actLineH) + 1.8;
     });
 
-    y += cardH + 3.6;
+    y += cardH + 4.6;
   });
 
-  y += 2;
-  y = drawBandLabel(doc, 'Three Pillar Production Quality Control', y, COLOR_BRONZE);
-  ACCOUNTABILITY_PILLARS.forEach((ap) => {
-    setFontStyle(doc, 'helvetica', 'bold', 8.8, COLOR_FOREST);
-    doc.text(pdfSafe(`${ap.number}  |  ${ap.title}`), MARGIN, y);
-    setFontStyle(doc, 'helvetica', 'normal', 8.1, COLOR_BODY);
-    y = drawWrapped(doc, ap.summary, MARGIN, y + 4.3, CONTENT_W, ptToLineMm(8.1, 1.32)) + 3.2;
-  });
-
-  y += 2.5;
+  y += 4.5;
   y = drawBandLabel(doc, 'Monthly Production Delivery Checklist', y, COLOR_BRONZE);
 
-  const kpiCatW = 48;
+  const kpiCatW = 50;
   const kpiIndX = MARGIN + kpiCatW;
   const kpiIndW = CONTENT_W - kpiCatW;
 
   KPI_MATRIX.forEach((k) => {
-    setFontStyle(doc, 'helvetica', 'normal', 8.1, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
     const indLines = wrapLines(doc, k.indicators, kpiIndW);
-    const rowH = Math.max(5.5, indLines.length * 3.8 + 1.6);
+    const rowH = Math.max(6.8, indLines.length * 4.2 + 2.4);
 
     doc.setDrawColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
     doc.setLineWidth(0.06);
     doc.line(MARGIN, y + rowH - 1.2, PAGE_W - MARGIN, y + rowH - 1.2);
 
-    setFontStyle(doc, 'helvetica', 'bold', 8.1, COLOR_FOREST);
-    doc.text(pdfSafe(k.category), MARGIN, y + 1.8);
+    setFontStyle(doc, 'helvetica', 'bold', 8.4, COLOR_FOREST);
+    doc.text(pdfSafe(k.category), MARGIN, y + 2.4);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.1, COLOR_BODY);
-    drawLines(doc, indLines, kpiIndX, y + 1.8, 3.8);
+    setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
+    drawLines(doc, indLines, kpiIndX, y + 2.4, 4.2);
 
-    y += rowH + 0.8;
+    y += rowH + 1.4;
   });
 
-  addPageFooter(doc, 8);
+  addPageFooter(doc, 6);
 
   // =========================================================================
-  // PAGE 9: Chapter 08 · Investment & Single Column Deliverables (ONLY Price Section!)
+  // PAGE 7: Chapter 06 · Investment & Single Column Deliverables (ONLY Price Section!)
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 08 | Investment & Booking');
-  y = drawSectionHeading(doc, 'Chapter 08 | Production Investment', 'Monthly Production Retainer & Shoot Booking', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 06 | Investment & Booking');
+  y = drawSectionHeading(doc, 'Chapter 06 | Production Investment', 'Monthly Production Retainer & Shoot Booking', CONTENT_TOP_Y);
 
   // Dark Forest Confirmed Retainer Banner
   doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
@@ -730,30 +617,12 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     y += rowH + 2.2;
   });
 
-  y += 9;
-  y = drawBandLabel(doc, 'Optional Out of Scope Add Ons (Custom Quotation Required)', y, COLOR_BRONZE);
-  OPTIONAL_ADDONS.forEach((addon) => {
-    setFontStyle(doc, 'courier', 'normal', 7.6, COLOR_BRONZE);
-    const scopeW = doc.getTextWidth(pdfSafe(addon.scope));
-    const titleMaxW = CONTENT_W - scopeW - 10;
-
-    drawBulletDot(doc, MARGIN + 1.8, y, COLOR_BRONZE, 0.55);
-    setFontStyle(doc, 'helvetica', 'bold', 8.6, COLOR_FOREST);
-    const tLines = wrapLines(doc, addon.title, titleMaxW);
-    drawLines(doc, tLines, MARGIN + 4.8, y, 4.0);
-
-    setFontStyle(doc, 'courier', 'normal', 7.6, COLOR_BRONZE);
-    doc.text(pdfSafe(addon.scope), PAGE_W - MARGIN, y, { align: 'right' });
-
-    y += Math.max(1, tLines.length) * 4.0 + 3.4;
-  });
-
-  y += 8;
+  y += 12;
   y = drawBandLabel(doc, 'What We Need From Mercado', y, COLOR_BRONZE);
-  setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
+  setFontStyle(doc, 'helvetica', 'normal', 8.8, COLOR_BODY);
   CLIENT_RESPONSIBILITIES.forEach((item) => {
-    drawBulletDot(doc, MARGIN + 1.8, y, COLOR_FOREST, 0.55);
-    y = drawWrapped(doc, item, MARGIN + 4.8, y, CONTENT_W - 6, 4.2) + 2.8;
+    drawBulletDot(doc, MARGIN + 1.8, y, COLOR_FOREST, 0.6);
+    y = drawWrapped(doc, item, MARGIN + 5.0, y, CONTENT_W - 6, 4.6) + 3.8;
   });
 
   // Final Booking Action Bar with dynamically spaced clickable Email / WhatsApp / Call links
@@ -783,7 +652,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     align: 'right',
   });
 
-  addPageFooter(doc, 9);
+  addPageFooter(doc, 7);
 
   return {
     doc,

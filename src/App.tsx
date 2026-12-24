@@ -11,7 +11,6 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import {
-  ACCOUNTABILITY_PILLARS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -19,17 +18,14 @@ import {
   CHAPTER_NAV,
   CLIENT,
   CLIENT_RESPONSIBILITIES,
-  COMPETITORS,
   FOOTER_REPLAY_LABEL,
   formatPkr,
   GROWTH_SERVICES,
   HERO_HOOK,
   IMMEDIATE_GAINS,
   KPI_MATRIX,
-  OPTIONAL_ADDONS,
   ROADMAP_PHASES,
   SALES_FUNNEL,
-  SEARCH_CONVERSION_PILLARS,
   TOTAL_MONTHLY_RETAINER_PKR,
   WAITING_COSTS,
 } from './data/proposalData';
@@ -408,113 +404,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 03 · THE COMPETITIVE LANDSCAPE (Ivory Paper) */}
+        {/* CHAPTER 03 · PRODUCTION ARCHITECTURE (Ivory Paper + Interactive 2D Map) */}
         <section
           id="chapter-03"
           data-cursor-theme="light"
-          className="section-band-ivory py-16 sm:py-20 lg:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#093B32]/15 pb-6">
-              <div className="max-w-2xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Chapter 03 · Visual Benchmark Landscape
-                </p>
-                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                  Six Karachi cafes & lounges setting the visual production bar
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#093B32]/75">
-                We benchmark how leading venues frame pours, lighting, dishes, and edits so Mercado’s video and photography craft stands at the top.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {COMPETITORS.map((rival, idx) => (
-                <article
-                  key={rival.id}
-                  className="flex flex-col justify-between rounded-sm border border-[#093B32]/15 bg-[#F2EFE9] p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between border-b border-[#093B32]/12 pb-3">
-                      <span className="font-mono text-xs text-[#7A522C] tabular-nums">
-                        Rival 0{idx + 1}
-                      </span>
-                      <span className="text-xs font-medium text-[#7A522C]">Karachi Market</span>
-                    </div>
-                    <h3 className="mt-4 font-display text-2xl font-medium text-[#093B32]">
-                      {rival.name}
-                    </h3>
-                    <p className="mt-1.5 text-sm italic text-[#7A522C]">{rival.positioning}</p>
-
-                    <div className="mt-5 space-y-4 text-sm leading-relaxed">
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A3412]">
-                          What Stands Out Visually
-                        </p>
-                        <p className="mt-1 text-[#093B32]/82">{rival.whyTheySteal}</p>
-                      </div>
-                      <div className="border-t border-[#093B32]/10 pt-3">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#093B32]">
-                          Mercado Production Response
-                        </p>
-                        <p className="mt-1 font-medium text-[#093B32]">{rival.counterStrategy}</p>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Fifth summary showcase highlighting 3 Differentiation Rules */}
-            <div
-              data-cursor-theme="dark"
-              className="mt-5 rounded-sm bg-[#093B32] p-6 sm:p-8 text-[#FAF8F4]"
-            >
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#FAF8F4]/15 pb-4">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFCA28]">
-                    Production Craft Thesis
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-medium leading-snug">
-                    Three production standards built into every shoot
-                  </h3>
-                </div>
-              </div>
-              <ul className="mt-5 grid gap-5 md:grid-cols-3 text-sm leading-relaxed text-[#FAF8F4]/88">
-                <li>
-                  <strong className="block text-[#FFCA28]">Pre Production Discipline</strong>
-                  <span className="mt-1 block">Every script, hook, shot list, and lighting plan locked before shoot day.</span>
-                </li>
-                <li>
-                  <strong className="block text-[#FFCA28]">On Set Visual Craft</strong>
-                  <span className="mt-1 block">Cinema cameras and studio lighting giving video and photos equal finish.</span>
-                </li>
-                <li>
-                  <strong className="block text-[#FFCA28]">Post Production Finish</strong>
-                  <span className="mt-1 block">Colour grading, sound design, captions, and retouching delivered master ready.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 04 · CORE GROWTH ARCHITECTURE (Warm Stone Paper + Interactive 2D Map) */}
-        <section
-          id="chapter-04"
-          data-cursor-theme="light"
-          className="section-band-stone py-12 sm:py-16 lg:py-20"
+          className="section-band-ivory py-12 sm:py-16 lg:py-20"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 04 · Production Architecture
+                Chapter 03 · Production Architecture
               </p>
               <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium leading-[1.12] text-[#093B32]">
                 Four connected production stages built around Mercado’s cafe craft
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#093B32]/80 sm:text-base">
-                Explore how pre production, cinema video production, editorial product photography, and post production connect into one repeatable monthly pipeline. Select any stage below.
+                Explore how pre production, video production, editorial product photography, and post production connect into one repeatable monthly pipeline. Select any stage below.
               </p>
             </div>
 
@@ -528,54 +433,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 05 · SEARCH, REVIEWS & DIRECT CONVERSION (Ivory Paper) */}
+        {/* CHAPTER 04 · VIDEO PRODUCTION & PRODUCT PHOTOGRAPHY (Warm Stone Paper) */}
         <section
-          id="chapter-05"
-          data-cursor-theme="light"
-          className="section-band-ivory py-16 sm:py-20 lg:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="max-w-3xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 05 · Pre Production & Shoot Blueprint
-              </p>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                Every strong video and photograph is built before cameras roll
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
-              {SEARCH_CONVERSION_PILLARS.map((pillar) => (
-                <article
-                  key={pillar.number}
-                  className="flex flex-col rounded-sm border border-[#093B32]/15 bg-[#F2EFE9] p-6 sm:p-7"
-                >
-                  <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#7A522C]">
-                    Pillar {pillar.number}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-medium leading-snug text-[#093B32]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#093B32]/82">
-                    {pillar.summary}
-                  </p>
-                  <ul className="mt-5 space-y-2.5 border-t border-[#093B32]/12 pt-4 text-sm leading-relaxed text-[#093B32]/88">
-                    {pillar.points.map((pt) => (
-                      <li key={pt} className="flex gap-2.5">
-                        <span className="text-[#7A522C]" aria-hidden="true">·</span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 06 · LOCAL BUZZ, CAMPAIGNS & REPEAT LOYALTY (Warm Stone Paper) */}
-        <section
-          id="chapter-06"
+          id="chapter-04"
           data-cursor-theme="light"
           className="section-band-stone py-16 sm:py-20 lg:py-24"
         >
@@ -583,7 +443,7 @@ export default function App() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Chapter 06 · Video Production & Product Photography
+                  Chapter 04 · Video Production & Product Photography
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
                   Cinema motion and studio stills captured under one visual standard
@@ -604,7 +464,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3 Content & Loyalty Pillars */}
+            {/* 3 Capture Pillars */}
             <div className="mt-10 grid gap-5 lg:grid-cols-3">
               {BUZZ_PILLARS.map((pillar) => (
                 <article
@@ -628,7 +488,7 @@ export default function App() {
               ))}
             </div>
 
-            {/* 4 Stage Performance Funnel */}
+            {/* 4 Stage Production Workflow */}
             <div className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#093B32]/15 pb-3">
                 <h3 className="font-display text-2xl font-medium text-[#093B32]">
@@ -666,16 +526,16 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 07 · 6 MONTH ROADMAP & 3 PILLAR ACCOUNTABILITY (Ivory Paper) */}
+        {/* CHAPTER 05 · SIX MONTH PRODUCTION CYCLE & CHECKLIST (Ivory Paper) */}
         <section
-          id="chapter-07"
+          id="chapter-05"
           data-cursor-theme="light"
           className="section-band-ivory py-16 sm:py-20 lg:py-24"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 07 · Post Production & Delivery Standards
+                Chapter 05 · Six Month Cycle & Delivery Checklist
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
                 A disciplined six month video and photography production cycle
@@ -714,44 +574,7 @@ export default function App() {
               ))}
             </div>
 
-            {/* 3 Pillar Commercial Accountability */}
-            <div className="mt-14">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#093B32]/15 pb-3">
-                <h3 className="font-display text-2xl font-medium text-[#093B32]">
-                  Three Pillar Production Quality Control
-                </h3>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A522C]">
-                  From Brief to Master Delivery
-                </span>
-              </div>
-
-              <div className="mt-6 grid gap-5 lg:grid-cols-3">
-                {ACCOUNTABILITY_PILLARS.map((pillar) => (
-                  <article
-                    key={pillar.number}
-                    className="rounded-sm border border-[#093B32]/15 bg-[#FAF8F4] p-6"
-                  >
-                    <span className="font-mono text-xs text-[#7A522C]">{pillar.number}</span>
-                    <h4 className="mt-2 font-display text-xl font-medium text-[#093B32]">
-                      {pillar.title}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-[#093B32]/82">
-                      {pillar.summary}
-                    </p>
-                    <ul className="mt-4 space-y-2 border-t border-[#093B32]/10 pt-3 text-xs leading-relaxed text-[#093B32]/85">
-                      {pillar.points.map((pt) => (
-                        <li key={pt} className="flex gap-2">
-                          <span className="text-[#7A522C]" aria-hidden="true">·</span>
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            {/* KPI Reporting Matrix */}
+            {/* Monthly Production Delivery Checklist */}
             <div className="mt-10 rounded-sm border border-[#093B32]/15 bg-[#F2EFE9] p-6 sm:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
                 Monthly Production Delivery Checklist
@@ -773,16 +596,16 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 08 · INVESTMENT, SINGLE COLUMN DELIVERABLES & ORDER YOUR GROWTH (ONLY PRICE SECTION) */}
+        {/* CHAPTER 06 · INVESTMENT, SINGLE COLUMN DELIVERABLES & ORDER YOUR GROWTH (ONLY PRICE SECTION) */}
         <section
-          id="chapter-08"
+          id="chapter-06"
           data-cursor-theme="light"
           className="section-band-stone py-16 sm:py-20 lg:py-24"
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
             <div className="text-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 08 · Investment, Production Scope & Booking
+                Chapter 06 · Investment, Production Scope & Booking
               </p>
               <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] text-[#093B32]">
                 One dedicated production partner for every frame Mercado releases.
@@ -868,44 +691,21 @@ export default function App() {
               </div>
             </div>
 
-            {/* Optional Add Ons & Client Responsibilities */}
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              <div className="rounded-sm border border-[#093B32]/15 bg-[#FAF8F4] p-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Optional Out of Scope Add Ons
-                </p>
-                <div className="mt-4 divide-y divide-[#093B32]/10">
-                  {OPTIONAL_ADDONS.map((addon) => (
-                    <div key={addon.title} className="py-3.5 first:pt-0 last:pb-0">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h4 className="font-display text-lg font-medium text-[#093B32]">
-                          {addon.title}
-                        </h4>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9A3412]">
-                          {addon.scope}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-sm text-[#093B32]/78">{addon.note}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-sm border border-[#093B32]/15 bg-[#FAF8F4] p-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  What We Need From Mercado
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#093B32]/84">
-                  {CLIENT_RESPONSIBILITIES.map((item, idx) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="font-mono text-xs text-[#7A522C] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Client Responsibilities */}
+            <div className="mt-8 rounded-sm border border-[#093B32]/15 bg-[#FAF8F4] p-6 sm:p-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
+                What We Need From Mercado
+              </p>
+              <ul className="mt-4 grid gap-x-8 gap-y-3 text-sm leading-relaxed text-[#093B32]/84 md:grid-cols-2">
+                {CLIENT_RESPONSIBILITIES.map((item, idx) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="font-mono text-xs text-[#7A522C] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Order Your Growth Booking Summary + Direct Actions */}

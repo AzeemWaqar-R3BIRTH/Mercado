@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  ACCOUNTABILITY_PILLARS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -10,15 +9,12 @@ import {
   CHAPTER_NAV,
   CLIENT,
   CLIENT_RESPONSIBILITIES,
-  COMPETITORS,
   GROWTH_SERVICES,
   HERO_HOOK,
   IMMEDIATE_GAINS,
   KPI_MATRIX,
-  OPTIONAL_ADDONS,
   ROADMAP_PHASES,
   SALES_FUNNEL,
-  SEARCH_CONVERSION_PILLARS,
   TOTAL_MONTHLY_RETAINER_PKR,
   WAITING_COSTS,
 } from '../data/proposalData';
@@ -34,14 +30,12 @@ function assertNoDashes(label: string, text: string) {
   );
 }
 
-test('proposal structure contains exactly 8 chapters, 6 rivals, 4 audit rows, 4 production stages, and exact monthly sum', () => {
-  assert.equal(CHAPTER_NAV.length, 8);
-  assert.equal(COMPETITORS.length, 6);
+test('proposal structure contains exactly 6 chapters, 4 audit rows, 4 production stages, 10 stills, and exact monthly sum', () => {
+  assert.equal(CHAPTER_NAV.length, 6);
   assert.deepEqual(
-    COMPETITORS.map((r) => r.id),
-    ['drop', 'loop', 'lalounge', 'casabistro', 'terraza', 'klay'],
+    CHAPTER_NAV.map((c) => c.number),
+    ['01', '02', '03', '04', '05', '06'],
   );
-  assert.equal(COMPETITORS.some((r) => /mamasako|sugarlatte|coffeewagera/i.test(`${r.id} ${r.name}`)), false);
 
   assert.equal(AUDIT_LEAKS.length, 4);
   assert.equal(AUDIT_LEAKS.some((row) => /brand identity/i.test(row.area)), false);
@@ -56,7 +50,7 @@ test('proposal structure contains exactly 8 chapters, 6 rivals, 4 audit rows, 4 
   assert.equal(computedSum, TOTAL_MONTHLY_RETAINER_PKR);
   assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 150000);
 
-  // Confirm zero non-production marketing services or heavy technical specs remain in proposal data
+  // Confirm zero non-production marketing services, removed phrases, or old 25-stills counts remain
   const allCopy = JSON.stringify({
     CHAPTER_NAV,
     HERO_HOOK,
@@ -64,15 +58,11 @@ test('proposal structure contains exactly 8 chapters, 6 rivals, 4 audit rows, 4 
     IMMEDIATE_GAINS,
     AUDIT_STRENGTHS,
     AUDIT_LEAKS,
-    COMPETITORS,
     GROWTH_SERVICES,
-    SEARCH_CONVERSION_PILLARS,
     BUZZ_PILLARS,
     SALES_FUNNEL,
     ROADMAP_PHASES,
-    ACCOUNTABILITY_PILLARS,
     KPI_MATRIX,
-    OPTIONAL_ADDONS,
     CLIENT_RESPONSIBILITIES,
   });
   assert.equal(
@@ -84,6 +74,20 @@ test('proposal structure contains exactly 8 chapters, 6 rivals, 4 audit rows, 4 
     /\b4k\b|10 bit|60fps|120fps|h\.264|tiff|\braw\b|\blut\b|luts|foley|tethered|negative fill|softbox|tungsten|led fixture|prime macro/i.test(allCopy),
     false,
     'Proposal data must avoid heavy technical production specs',
+  );
+  assert.equal(
+    /capturing espresso pours, chilled glassware, plating, and warm late night ambience/i.test(allCopy),
+    false,
+    'Removed espresso pours phrase must not appear in proposal data',
+  );
+  assert.equal(
+    /\b25\s+(polished|product|crisp|stills|high|professionally)/i.test(allCopy),
+    false,
+    'All product still counts must be updated from 25 to 10',
+  );
+  assert.ok(
+    allCopy.includes('10 polished high resolution product stills every month showcasing signature drinks, plated food, desserts, and café atmosphere.'),
+    'Expected exact 10 polished product stills sentence',
   );
 });
 
@@ -126,13 +130,6 @@ test('strict zero hyphen and zero dash rule holds across all user facing copy an
     assertNoDashes('AUDIT_LEAKS.fix', r.leakFixed);
   });
 
-  COMPETITORS.forEach((r) => {
-    assertNoDashes('rival.name', r.name);
-    assertNoDashes('rival.pos', r.positioning);
-    assertNoDashes('rival.steal', r.whyTheySteal);
-    assertNoDashes('rival.counter', r.counterStrategy);
-  });
-
   GROWTH_SERVICES.forEach((s) => {
     assertNoDashes('service.title', s.title);
     assertNoDashes('service.shortLabel', s.shortLabel);
@@ -143,7 +140,7 @@ test('strict zero hyphen and zero dash rule holds across all user facing copy an
     assertNoDashes('service.deliverable', s.deliverableSummary);
   });
 
-  [...SEARCH_CONVERSION_PILLARS, ...BUZZ_PILLARS, ...ACCOUNTABILITY_PILLARS].forEach((p) => {
+  BUZZ_PILLARS.forEach((p) => {
     assertNoDashes('pillar.title', p.title);
     assertNoDashes('pillar.summary', p.summary);
     p.points.forEach((pt) => assertNoDashes('pillar.point', pt));
@@ -167,16 +164,10 @@ test('strict zero hyphen and zero dash rule holds across all user facing copy an
     assertNoDashes('kpi.indicators', k.indicators);
   });
 
-  OPTIONAL_ADDONS.forEach((a) => {
-    assertNoDashes('addon.title', a.title);
-    assertNoDashes('addon.note', a.note);
-    assertNoDashes('addon.scope', a.scope);
-  });
-
   CLIENT_RESPONSIBILITIES.forEach((r) => assertNoDashes('resp', r));
 
   // Verify email / WhatsApp templates (excluding URL line with possible punctuation)
-  assert.equal(BOOKING_SCOPE_OPTIONS.length, 4);
+  assert.equal(BOOKING_SCOPE_OPTIONS.length, 3);
   const subject = buildBookingSubject(BOOKING_SCOPE_OPTIONS[0]);
   assertNoDashes('booking.subject', subject);
   const body = buildBookingBody({

@@ -11,7 +11,6 @@ export const BOOKING_SCOPE_OPTIONS = [
   'Full Monthly Production Package (Pre Prod, Video, Photo & Post Prod)',
   'Video Production & Post Production Focus',
   'Product Photography & Retouching Focus',
-  'Full Production Package Plus Custom Shoot Add On',
 ];
 
 export function sanitizeNoDashes(value: string): string {
