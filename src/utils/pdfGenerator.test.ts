@@ -32,6 +32,7 @@ test('branded PDF outputs 7 balanced pages with embedded logo, links, and exact 
   assert.equal(/Monthly Video Reels Breakdown|Technical Production Specs|Cinema Video Specs|Master Delivery Formats/i.test(binary), false, 'expected breakdown table and technical specs removed from PDF');
   assert.equal(/meta ads|ad spend|sales funnel|influencer|google business profile/i.test(binary), false, 'expected zero extra marketing services in PDF');
   assert.equal(/Optional Out of Scope Add Ons|Extended Menu & Food Styling Day|Additional On Site Video Production Day|Twilight Exterior & Architectural Film/i.test(binary), false, 'expected optional add ons absent from PDF');
+  assert.equal(/PKR 25,000|PKR 55,000|PKR 35,000/.test(binary), false, 'expected itemized per-service prices absent from PDF');
   assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 150000);
   assert.ok(binary.includes(formatPkr(TOTAL_MONTHLY_RETAINER_PKR)), 'expected exact Ch 06 retainer total');
   assert.ok(binary.includes(HERO_HOOK.eyebrow.slice(0, 10).toUpperCase()), 'expected Ch 01 eyebrow');

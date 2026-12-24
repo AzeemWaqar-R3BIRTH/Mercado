@@ -649,18 +649,18 @@ export default function App() {
               </div>
             </div>
 
-            {/* MANDATORY Single Column Deliverables List (01..04 stacked vertically on desktop, mobile & PDF) */}
+            {/* Single Column Included Services List (01..04 stacked vertically, total cost only) */}
             <div className="mt-10 rounded-sm border border-[#093B32]/15 bg-[#FAF8F4]">
               <div className="border-b border-[#093B32]/14 px-6 py-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Itemized Monthly Production Scope · Single Column Breakdown
+                  Monthly Production Scope · Included Services
                 </p>
               </div>
               <ol className="divide-y divide-[#093B32]/12">
                 {GROWTH_SERVICES.map((service) => (
                   <li
                     key={service.id}
-                    className="flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                    className="px-6 py-5"
                   >
                     <div className="flex items-start gap-4">
                       <span className="mt-0.5 font-mono text-sm font-semibold text-[#7A522C] tabular-nums">
@@ -675,9 +675,6 @@ export default function App() {
                         </p>
                       </div>
                     </div>
-                    <p className="shrink-0 pl-9 font-mono text-base font-semibold text-[#093B32] tabular-nums sm:pl-0">
-                      {formatPkr(service.monthlyPricePkr)}
-                    </p>
                   </li>
                 ))}
               </ol>

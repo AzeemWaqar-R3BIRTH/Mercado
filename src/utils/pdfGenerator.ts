@@ -584,17 +584,16 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   doc.text('All 4 production stages included below', PAGE_W - MARGIN - 6, y + 17.5, { align: 'right' });
   y += 33;
 
-  // MANDATORY Single Column Production Deliverables List (01..04 stacked vertically)
-  y = drawBandLabel(doc, 'Single Column Monthly Production Breakdown', y, COLOR_BRONZE);
+  // Single Column Included Services List (01..04 stacked vertically, total cost only)
+  y = drawBandLabel(doc, 'Monthly Production Scope · Included Services', y, COLOR_BRONZE);
 
-  const priceReserveW = 32; // strict right gutter so descriptions NEVER collide with price
   const descX = MARGIN + 11;
-  const descW = CONTENT_W - 11 - priceReserveW - 4;
+  const descW = CONTENT_W - 15;
 
   GROWTH_SERVICES.forEach((service) => {
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.2, COLOR_BODY);
     const summaryLines = wrapLines(doc, service.deliverableSummary, descW);
-    const rowH = Math.max(18.5, 8.2 + summaryLines.length * 4.0 + 4.4);
+    const rowH = Math.max(18.0, 8.2 + summaryLines.length * 4.0 + 4.4);
 
     doc.setFillColor(COLOR_IVORY[0], COLOR_IVORY[1], COLOR_IVORY[2]);
     doc.rect(MARGIN, y, CONTENT_W, rowH, 'F');
@@ -608,14 +607,20 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     setFontStyle(doc, 'helvetica', 'bold', 9.6, COLOR_FOREST);
     doc.text(pdfSafe(service.title), descX, y + 7.2);
 
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.2, COLOR_BODY);
     drawLines(doc, summaryLines, descX, y + 12.0, 4.0);
 
-    setFontStyle(doc, 'courier', 'bold', 9.6, COLOR_FOREST);
-    doc.text(formatPkr(service.monthlyPricePkr), PAGE_W - MARGIN - 4, y + 7.8, { align: 'right' });
-
-    y += rowH + 2.2;
+    y += rowH + 1.8;
   });
+
+  // Total row beneath the 4 included services
+  doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
+  doc.rect(MARGIN, y, CONTENT_W, 13.5, 'F');
+  setFontStyle(doc, 'helvetica', 'bold', 7.8, COLOR_GOLD);
+  doc.text('TOTAL MONTHLY PRODUCTION RETAINER', MARGIN + 4.5, y + 8.3);
+  setFontStyle(doc, 'courier', 'bold', 12.0, COLOR_IVORY);
+  doc.text(formatPkr(TOTAL_MONTHLY_RETAINER_PKR), PAGE_W - MARGIN - 4.5, y + 8.5, { align: 'right' });
+  y += 13.5;
 
   y += 12;
   y = drawBandLabel(doc, 'What We Need From Mercado', y, COLOR_BRONZE);
