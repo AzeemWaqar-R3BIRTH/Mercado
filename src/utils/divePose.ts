@@ -1,14 +1,19 @@
 export interface DivePoseState {
-  knifeProgress: number;
-  sliceCutProgress: number;
-  sliceSlideProgress: number;
+  pitcherApproachProgress: number;
+  pitcherTiltProgress: number;
+  pitcherExitProgress: number;
+  pourDropReach: number;
+  pourStreamProgress: number;
+  artProgress: number;
   glowIntensity: number;
   interiorLightIntensity: number;
+  steamIntensity: number;
   motesIntensity: number;
+  cameraOverheadT: number;
   cameraBezierT: number;
   fovDeltaDeg: number;
   veilOpacity: number;
-  stage: 'idle' | 'slicing' | 'revealing' | 'entering' | 'complete';
+  stage: 'idle' | 'pouring' | 'blooming' | 'diving' | 'complete';
 }
 
 export function clamp01(value: number): number {
@@ -33,9 +38,9 @@ export function easeInOutCubic(t: number): number {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 
-export const DIVE_DURATION_SECONDS = 2.65;
-// Conservative FOV widening so there is zero fisheye warping during the slice glide
-export const FOV_MAX_DELTA_DEG = 16;
+export const DIVE_DURATION_SECONDS = 3.6;
+// Conservative FOV widening so there is zero fisheye warping during the latte dive
+export const FOV_MAX_DELTA_DEG = 14;
 
 export function evaluateDivePose(
   elapsedSeconds: number,
@@ -44,47 +49,67 @@ export function evaluateDivePose(
   const safeDuration = durationSeconds > 0 ? durationSeconds : DIVE_DURATION_SECONDS;
   const rawT = clamp01(elapsedSeconds / safeDuration);
 
-  // Phase 1: Cake server rises and aligns along slice seam (0.00 to 0.24)
-  const knifeProgress = easeInOutCubic(rawT / 0.24);
+  // Phase 1: Pitcher lifts from resting plinth into pour poise (0.00 -> 0.19)
+  const pitcherApproachProgress = easeInOutCubic(rawT / 0.19);
 
-  // Phase 2: Server slices cleanly downward through the cheesecake layers (0.16 to 0.42)
-  const sliceCutProgress = easeInOutCubic((rawT - 0.16) / 0.26);
+  // Pitcher tilts smoothly down to pour (0.09 -> 0.21), tilts upright & exits cleanly right (0.56 -> 0.74)
+  const tiltUp = easeInOutCubic((rawT - 0.09) / 0.12);
+  const tiltBack = easeInOutCubic((rawT - 0.55) / 0.14);
+  const pitcherTiltProgress = clamp01(tiltUp * (1 - tiltBack));
+  const pitcherExitProgress = easeInOutCubic((rawT - 0.56) / 0.20);
 
-  // Phase 3: Freshly cut wedge slides smoothly forward and slightly aside (0.34 to 0.72)
-  const sliceSlideProgress = easeInOutCubic((rawT - 0.34) / 0.38);
+  // Phase 2: Volumetric milk stream plunges from spout into espresso crema (0.14 -> 0.59)
+  const pourDropReach = easeOutCubic((rawT - 0.14) / 0.05);
+  const streamRampIn = smoothStep((rawT - 0.14) / 0.05);
+  const streamPinchOff = smoothStep((rawT - 0.53) / 0.06);
+  const pourStreamProgress = clamp01(streamRampIn * (1 - streamPinchOff));
 
-  // Warm golden glow & sugar motes bloom steadily as wedge reveals interior core
-  const glowIntensity = smoothStep((rawT - 0.34) / 0.36);
-  const interiorLightIntensity = 0.2 + glowIntensity * 2.2;
-  const motesIntensity = clamp01(smoothStep((rawT - 0.32) / 0.34) * (1 - smoothStep((rawT - 0.88) / 0.12) * 0.25));
+  // Real-time Rosetta latte art draws smoothly during active pour (0.16 -> 0.58)
+  const artProgress = easeInOutCubic((rawT - 0.16) / 0.42);
 
-  // Phase 4: Camera glides straight toward the revealed golden aperture (0.52 to 1.00)
-  const cameraBezierT = easeInOutCubic((rawT - 0.52) / 0.48);
-  const fovDeltaDeg = smoothStep((rawT - 0.60) / 0.40) * FOV_MAX_DELTA_DEG;
+  // Camera glides smoothly upward to barista POV during pour (0.04 -> 0.46)
+  const cameraOverheadT = easeInOutCubic((rawT - 0.04) / 0.42);
 
-  // Clean warm ivory crossfade veil into Chapter 01 (0.85 to 1.00)
-  const veilOpacity = smoothStep((rawT - 0.85) / 0.15);
+  // Phase 3: Warm golden shimmer & motes bloom across completed Rosetta (0.56 -> 0.80)
+  const glowIntensity = smoothStep((rawT - 0.56) / 0.22);
+  const interiorLightIntensity = 0.25 + glowIntensity * 1.95;
+  const steamIntensity = clamp01(1 - smoothStep((rawT - 0.70) / 0.24));
+  const motesIntensity = clamp01(
+    smoothStep((rawT - 0.54) / 0.20) * (1 - smoothStep((rawT - 0.90) / 0.10) * 0.2),
+  );
+
+  // Phase 4: Smooth dive directly into the glowing latte art heart (0.68 -> 1.00)
+  const cameraBezierT = easeInOutCubic((rawT - 0.68) / 0.32);
+  const fovDeltaDeg = smoothStep((rawT - 0.72) / 0.28) * FOV_MAX_DELTA_DEG;
+
+  // Clean warm ivory crossfade veil into Chapter 01 only in final glide (0.87 -> 1.00)
+  const veilOpacity = smoothStep((rawT - 0.87) / 0.13);
 
   let stage: DivePoseState['stage'] = 'idle';
   if (rawT <= 0) {
     stage = 'idle';
-  } else if (rawT < 0.34) {
-    stage = 'slicing';
-  } else if (rawT < 0.56) {
-    stage = 'revealing';
+  } else if (rawT < 0.58) {
+    stage = 'pouring';
+  } else if (rawT < 0.72) {
+    stage = 'blooming';
   } else if (rawT < 1) {
-    stage = 'entering';
+    stage = 'diving';
   } else {
     stage = 'complete';
   }
 
   return {
-    knifeProgress,
-    sliceCutProgress,
-    sliceSlideProgress,
+    pitcherApproachProgress,
+    pitcherTiltProgress,
+    pitcherExitProgress,
+    pourDropReach,
+    pourStreamProgress,
+    artProgress,
     glowIntensity,
     interiorLightIntensity,
+    steamIntensity,
     motesIntensity,
+    cameraOverheadT,
     cameraBezierT,
     fovDeltaDeg,
     veilOpacity,
@@ -131,7 +156,7 @@ export function evaluateQuadraticBezier(
 export function computeResponsiveIntroFov(width: number, height: number): number {
   const safeH = Math.max(height, 1);
   const aspect = width / safeH;
-  if (aspect < 0.65) return 50; // Portrait mobile (balanced, zero warp)
-  if (aspect < 1.0) return 44;  // Tablet portrait
-  return 38;                    // Desktop landscape (natural editorial lens)
+  if (aspect < 0.65) return 58; // Portrait mobile fits cup + grounded pitcher cleanly
+  if (aspect < 1.0) return 46;  // Tablet portrait
+  return 38;                    // Desktop landscape natural editorial lens
 }

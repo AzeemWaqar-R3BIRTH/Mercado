@@ -3,12 +3,14 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Volume2, VolumeX, ArrowDownRight, SkipForward } from 'lucide-react';
 import {
-  buildCheesecakeAssembly,
+  buildLatteCoffeeAssembly,
   detectSoftwareGl,
-  disposeCheesecakeAssembly,
-  SLICE_HALF_ANGLE,
+  disposeLatteCoffeeAssembly,
+  LIQUID_Y,
+  PITCHER_IDLE_POS,
+  PITCHER_POUR_POS,
   scheduleAfterDraw,
-} from '../three/cheesecakeBuilder';
+} from '../three/latteCoffeeBuilder';
 import {
   computeResponsiveIntroFov,
   DIVE_DURATION_SECONDS,
@@ -25,13 +27,25 @@ interface IntroPortalProps {
   onComplete: () => void;
 }
 
-const IDLE_CAM_POS = { x: 0.08, y: 3.65, z: 8.6 };
-const ARC_MID_POS = { x: -0.04, y: 2.55, z: 4.55 };
-const REVEAL_END_POS = { x: 0.0, y: 1.42, z: 1.25 };
+const OVERHEAD_CAM_POS = { x: 0.04, y: 4.18, z: 3.05 };
+const DIVE_ARC_MID = { x: 0.0, y: 2.95, z: 1.45 };
+const DIVE_END_POS = { x: 0.0, y: 1.78, z: 0.08 };
 
-// Knife rest pose on right front side of pedestal stand (entire handle inside viewport)
-const KNIFE_IDLE_POS = { x: 2.35, y: 0.09, z: 2.02 };
-const KNIFE_IDLE_ROT = { x: 0, y: 1.02, z: 0 };
+const PITCHER_IDLE_ROT_Y = 0.34;
+const PITCHER_EXIT_POS = { x: 4.35, y: 2.65, z: -0.55 };
+
+function computeIdleZ(width: number, height: number): number {
+  const aspect = width / Math.max(height, 1);
+  if (aspect < 0.7) return 11.9;
+  if (aspect < 1.0) return 9.0;
+  return 7.75;
+}
+
+// Pre-allocated math helpers (zero per-frame GC inside tick loop)
+const _spoutWorld = new THREE.Vector3();
+const _spoutLocal = new THREE.Vector3();
+const _splashLocal = new THREE.Vector3();
+const _lookTarget = new THREE.Vector3();
 
 export function IntroPortal({
   active,
@@ -46,7 +60,7 @@ export function IntroPortal({
   const completedRef = useRef(false);
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const veilRef = useRef<HTMLDivElement | null>(null);
-  const [phase, setPhase] = useState<'idle' | 'slicing'>('idle');
+  const [phase, setPhase] = useState<'idle' | 'pouring'>('idle');
   const [webglError, setWebglError] = useState(false);
 
   const onCompleteRef = useRef(onComplete);
@@ -58,7 +72,7 @@ export function IntroPortal({
     if (divingRef.current || completedRef.current) return;
     divingRef.current = true;
     diveStartMsRef.current = performance.now();
-    setPhase('slicing');
+    setPhase('pouring');
     onStartDiveAudioRef.current();
   };
 
@@ -110,7 +124,7 @@ export function IntroPortal({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.12;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -123,21 +137,22 @@ export function IntroPortal({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x072d26);
-    scene.fog = new THREE.FogExp2(0x072d26, 0.048);
+    scene.fog = new THREE.FogExp2(0x072d26, 0.044);
 
-    const baseFov = computeResponsiveIntroFov(initialW, initialH);
-    const camera = new THREE.PerspectiveCamera(baseFov, initialW / Math.max(initialH, 1), 0.1, 60);
-    camera.position.set(IDLE_CAM_POS.x, IDLE_CAM_POS.y, IDLE_CAM_POS.z);
-    camera.lookAt(0, 1.15, 0);
+    let currentFov = computeResponsiveIntroFov(initialW, initialH);
+    let currentIdleZ = computeIdleZ(initialW, initialH);
+    const camera = new THREE.PerspectiveCamera(currentFov, initialW / Math.max(initialH, 1), 0.05, 50);
+    camera.position.set(0.12, 3.35, currentIdleZ);
+    camera.lookAt(0.18, 0.84, 0);
 
-    // Procedural Studio IBL (RoomEnvironment) for crisp caramel & brass reflections
+    // Procedural Studio IBL (RoomEnvironment) for crisp stainless pitcher, gold rim & ceramic glaze
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
     pmremGenerator.dispose();
 
-    // Balanced warm / cool studio three point lighting
-    const hemiLight = new THREE.HemisphereLight(0xe5f0ec, 0x2a1b10, 0.92);
+    // Warm/cool studio three-point lighting
+    const hemiLight = new THREE.HemisphereLight(0xe5f0ec, 0x2a1b10, 0.94);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xffebd0, 2.25);
@@ -152,23 +167,31 @@ export function IntroPortal({
     rimLight.position.set(-5.2, 4.6, -5.5);
     scene.add(rimLight);
 
-    const frontFill = new THREE.DirectionalLight(0xffe0b2, 0.32);
+    const frontFill = new THREE.DirectionalLight(0xffe0b2, 0.36);
     frontFill.position.set(0.5, 2.2, 7.2);
     scene.add(frontFill);
 
-    // Architectural deep forest stone plinth below pedestal cake stand
-    const plinthGeo = new THREE.CylinderGeometry(4.4, 4.85, 0.45, 64);
+    // Architectural dark-forest stone barista counter plinth (flat top + chamfered collar, zero radial banding)
+    const plinthGeo = new THREE.CylinderGeometry(4.6, 5.05, 0.45, 72);
     const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0x0b3a31,
-      roughness: 0.78,
-      metalness: 0.1,
+      color: 0x09342b,
+      roughness: 0.88,
+      metalness: 0.06,
+      flatShading: false,
     });
     const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.y = -0.225;
+    plinth.position.y = -0.23;
     plinth.receiveShadow = true;
     scene.add(plinth);
 
-    const plinthRingGeo = new THREE.TorusGeometry(4.4, 0.032, 12, 72);
+    const plinthTopGeo = new THREE.CircleGeometry(4.58, 72);
+    const plinthTop = new THREE.Mesh(plinthTopGeo, plinthMat);
+    plinthTop.rotation.x = -Math.PI / 2;
+    plinthTop.position.y = 0.002;
+    plinthTop.receiveShadow = true;
+    scene.add(plinthTop);
+
+    const plinthRingGeo = new THREE.TorusGeometry(4.6, 0.032, 12, 72);
     const plinthRingMat = new THREE.MeshStandardMaterial({
       color: 0xd4a34a,
       roughness: 0.26,
@@ -176,13 +199,13 @@ export function IntroPortal({
     });
     const plinthRing = new THREE.Mesh(plinthRingGeo, plinthRingMat);
     plinthRing.rotation.x = Math.PI / 2;
-    plinthRing.position.y = 0.0;
+    plinthRing.position.y = 0.004;
     scene.add(plinthRing);
 
-    const assembly = buildCheesecakeAssembly(renderer);
+    const assembly = buildLatteCoffeeAssembly(renderer);
     scene.add(assembly.root);
 
-    // Raycaster strictly targeting simplified collider
+    // Simplified click collider
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
 
@@ -213,11 +236,11 @@ export function IntroPortal({
     };
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
 
-    let currentFov = baseFov;
     const handleResize = () => {
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       currentFov = computeResponsiveIntroFov(w, h);
+      currentIdleZ = computeIdleZ(w, h);
       camera.aspect = w / Math.max(h, 1);
       camera.fov = currentFov;
       camera.updateProjectionMatrix();
@@ -225,7 +248,6 @@ export function IntroPortal({
     };
     window.addEventListener('resize', handleResize);
 
-    const lookTarget = new THREE.Vector3(0, 1.15, 0);
     let pointerTiltX = 0;
     let pointerTiltY = 0;
     let disposed = false;
@@ -237,29 +259,64 @@ export function IntroPortal({
 
     const startTimeMs = performance.now();
 
+    const updateSteam = (idleSec: number, steamMult: number) => {
+      assembly.steamPuffs.forEach((p) => {
+        const cycle = (idleSec * p.speed + p.phase) % 1;
+        p.mesh.position.set(
+          p.baseX + Math.sin(idleSec * 1.1 + p.phase * 6) * 0.14,
+          p.baseY + cycle * 1.35,
+          p.baseZ + Math.cos(idleSec * 0.9 + p.phase * 4) * 0.1,
+        );
+        p.mesh.quaternion.copy(camera.quaternion);
+        const s = p.baseScale * (0.65 + cycle * 0.9);
+        p.mesh.scale.setScalar(s);
+        const alpha = Math.sin(cycle * Math.PI) * 0.24 * steamMult;
+        (p.mesh.material as THREE.MeshBasicMaterial).opacity = alpha;
+      });
+    };
+
     const tick = () => {
       if (disposed) return;
       const nowMs = performance.now();
       const idleSec = (nowMs - startTimeMs) / 1000;
 
       if (!divingRef.current) {
-        // Gentle idle poise & subtle responsive pointer parallax (zero warping)
+        // Gentle idle poise with simmering steam wisps and subtle pointer parallax
         pointerTiltX += (pointerTargetRef.current.x * 0.22 - pointerTiltX) * 0.08;
         pointerTiltY += (pointerTargetRef.current.y * 0.1 - pointerTiltY) * 0.08;
 
-        assembly.root.position.y = Math.sin(idleSec * 1.25) * 0.035;
-        assembly.root.rotation.y = pointerTiltX * 0.45 + Math.sin(idleSec * 0.38) * 0.06;
-        assembly.root.rotation.x = pointerTiltY * 0.12;
+        assembly.root.position.y = Math.sin(idleSec * 1.1) * 0.025;
+        assembly.root.rotation.y = pointerTiltX * 0.36 + Math.sin(idleSec * 0.36) * 0.05;
+        assembly.root.rotation.x = pointerTiltY * 0.1;
+
+        assembly.pitcherGroup.position.set(
+          PITCHER_IDLE_POS.x,
+          PITCHER_IDLE_POS.y,
+          PITCHER_IDLE_POS.z,
+        );
+        assembly.pitcherGroup.rotation.set(0, PITCHER_IDLE_ROT_Y, 0);
+        assembly.pourStreamMesh.visible = false;
+
+        // Seed subtle microfoam shimmer at rest before the pour begins
+        assembly.updateLatteArt({
+          artProgress: 0,
+          glowIntensity: 0,
+          streamActive: false,
+          pourXNorm: 0,
+          pourYNorm: 0,
+          ripplePhase: 0,
+        });
 
         camera.position.set(
-          IDLE_CAM_POS.x + pointerTiltX * 0.55,
-          IDLE_CAM_POS.y - pointerTiltY * 0.28,
-          IDLE_CAM_POS.z,
+          0.42 + pointerTiltX * 0.48,
+          3.45 - pointerTiltY * 0.24,
+          currentIdleZ,
         );
         camera.fov = currentFov;
         camera.updateProjectionMatrix();
-        lookTarget.set(0, 0.96, 0);
-        camera.lookAt(lookTarget);
+        _lookTarget.set(0.45, 0.80, 0);
+        camera.lookAt(_lookTarget);
+        updateSteam(idleSec, 1.0);
       } else {
         const diveElapsed = (nowMs - (diveStartMsRef.current ?? nowMs)) / 1000;
         const pose = evaluateDivePose(diveElapsed, DIVE_DURATION_SECONDS);
@@ -268,85 +325,123 @@ export function IntroPortal({
         assembly.root.rotation.x *= 0.84;
         assembly.root.rotation.y *= 0.84;
 
-        // 1. Pastry server lifts cleanly onto the left cut seam & slices downward
-        const cutSeamX = Math.sin(-SLICE_HALF_ANGLE) * 0.92;
-        const cutSeamZ = Math.cos(-SLICE_HALF_ANGLE) * 1.05;
+        // Barista Rosetta wiggle coordinates on crema surface (bottom +Z -> crown -Z)
+        const wiggleX =
+          Math.sin(pose.artProgress * Math.PI * 10) *
+          0.22 *
+          (1 - pose.artProgress * 0.45) *
+          (pose.pourStreamProgress > 0.02 ? 1 : 0);
+        const sweepZ = THREE.MathUtils.lerp(0.28, -0.34, pose.artProgress);
 
-        if (pose.sliceSlideProgress < 0.02) {
-          const liftY = THREE.MathUtils.lerp(KNIFE_IDLE_POS.y, 2.72, pose.knifeProgress);
-          const pressY = THREE.MathUtils.lerp(liftY, 0.86, pose.sliceCutProgress);
-          assembly.knifeGroup.position.set(
-            THREE.MathUtils.lerp(KNIFE_IDLE_POS.x, cutSeamX, pose.knifeProgress),
-            pressY,
-            THREE.MathUtils.lerp(KNIFE_IDLE_POS.z, cutSeamZ + 1.05, pose.knifeProgress),
+        // 1. Barista Pitcher lifts from coaster -> tilts & wiggles pouring -> glides clear right
+        const baseX = THREE.MathUtils.lerp(
+          PITCHER_IDLE_POS.x,
+          PITCHER_POUR_POS.x + wiggleX * 0.35,
+          pose.pitcherApproachProgress,
+        );
+        const baseY = THREE.MathUtils.lerp(
+          PITCHER_IDLE_POS.y,
+          PITCHER_POUR_POS.y,
+          pose.pitcherApproachProgress,
+        );
+        const baseZ = THREE.MathUtils.lerp(
+          PITCHER_IDLE_POS.z,
+          PITCHER_POUR_POS.z + sweepZ * 0.45,
+          pose.pitcherApproachProgress,
+        );
+
+        assembly.pitcherGroup.position.set(
+          THREE.MathUtils.lerp(baseX, PITCHER_EXIT_POS.x, pose.pitcherExitProgress),
+          THREE.MathUtils.lerp(baseY, PITCHER_EXIT_POS.y, pose.pitcherExitProgress),
+          THREE.MathUtils.lerp(baseZ, PITCHER_EXIT_POS.z, pose.pitcherExitProgress),
+        );
+        assembly.pitcherGroup.rotation.set(
+          0,
+          THREE.MathUtils.lerp(PITCHER_IDLE_ROT_Y, 0.0, pose.pitcherApproachProgress),
+          pose.pitcherTiltProgress * 0.72,
+        );
+
+        // 2. Closed volumetric curved milk pour stream anchored spout -> crema splash
+        if (pose.pourStreamProgress > 0.02) {
+          assembly.root.updateMatrixWorld(true);
+          assembly.spoutAnchor.getWorldPosition(_spoutWorld);
+          _spoutLocal.copy(_spoutWorld);
+          assembly.root.worldToLocal(_spoutLocal);
+          _splashLocal.set(wiggleX, LIQUID_Y - 0.04, sweepZ);
+
+          assembly.updatePourStream(
+            _spoutLocal,
+            _splashLocal,
+            pose.pourDropReach,
+            pose.pourStreamProgress,
           );
-          assembly.knifeGroup.rotation.set(
-            THREE.MathUtils.lerp(KNIFE_IDLE_ROT.x, 0.08, pose.knifeProgress),
-            THREE.MathUtils.lerp(KNIFE_IDLE_ROT.y, -SLICE_HALF_ANGLE, pose.knifeProgress),
-            THREE.MathUtils.lerp(KNIFE_IDLE_ROT.z, Math.PI / 2, pose.knifeProgress),
-          );
+          assembly.pourStreamMesh.visible = true;
         } else {
-          // Knife glides back politely to the right as the slice opens toward the viewer
-          const withdrawT = Math.min(1, pose.sliceSlideProgress * 1.35);
-          assembly.knifeGroup.position.set(
-            THREE.MathUtils.lerp(cutSeamX, 2.95, withdrawT),
-            THREE.MathUtils.lerp(0.86, 0.09, withdrawT),
-            THREE.MathUtils.lerp(cutSeamZ + 1.05, 1.85, withdrawT),
-          );
-          assembly.knifeGroup.rotation.set(
-            THREE.MathUtils.lerp(0.08, 0, withdrawT),
-            THREE.MathUtils.lerp(-SLICE_HALF_ANGLE, 0.65, withdrawT),
-            THREE.MathUtils.lerp(Math.PI / 2, 0, withdrawT),
-          );
+          assembly.pourStreamMesh.visible = false;
         }
 
-        // 2. Freshly cut cheesecake wedge slides smoothly forward & aside to reveal glowing heart
-        assembly.sliceGroup.position.set(
-          pose.sliceSlideProgress * 0.72,
-          pose.sliceSlideProgress * 0.14,
-          pose.sliceSlideProgress * 2.25,
-        );
-        assembly.sliceGroup.rotation.y = pose.sliceSlideProgress * 0.28;
+        // 3. Live procedural CanvasTexture paints Rosetta & Crown Heart step-by-step on crema
+        assembly.updateLatteArt({
+          artProgress: pose.artProgress,
+          glowIntensity: pose.glowIntensity,
+          streamActive: pose.pourStreamProgress > 0.25 && pose.pourDropReach > 0.85,
+          pourXNorm: wiggleX / 3.11,
+          pourYNorm: sweepZ / 3.11,
+          ripplePhase: diveElapsed * 2.2,
+        });
 
-        // 3. Warm golden-amber proposal portal illuminates inside the exposed wedge aperture
+        // 4. Warm golden shimmer rings & motes blossom over the finished latte art before dive
         (assembly.portalGlowDisc.material as THREE.MeshBasicMaterial).opacity =
-          pose.glowIntensity * 0.52;
+          pose.glowIntensity * 0.42;
         assembly.portalLight.intensity = pose.interiorLightIntensity;
 
         assembly.portalRings.forEach((ring, idx) => {
           const rMat = ring.material as THREE.MeshStandardMaterial;
-          rMat.opacity = pose.glowIntensity * (0.9 - idx * 0.14);
-          ring.rotation.z = idleSec * (idx % 2 === 0 ? 1.1 : -1.35);
-          const pulse = 1 + Math.sin(idleSec * 2.8 + idx) * 0.04;
-          ring.scale.setScalar((0.72 + pose.glowIntensity * 0.34) * pulse);
+          rMat.opacity = pose.glowIntensity * (0.86 - idx * 0.16);
+          ring.rotation.z = idleSec * (idx % 2 === 0 ? 0.9 : -1.15);
+          ring.scale.setScalar(0.78 + pose.glowIntensity * 0.28);
         });
 
         assembly.motes.forEach((m) => {
           const cycle = (idleSec * m.speed + m.phase) % 1;
           m.mesh.position.set(
             m.baseX + Math.sin(idleSec * 1.4 + m.phase) * 0.08,
-            m.baseY + cycle * 0.65,
-            m.baseZ + cycle * 0.35,
+            m.baseY + cycle * 0.72,
+            m.baseZ + Math.cos(idleSec * 1.1 + m.phase) * 0.06,
           );
-          const s = m.baseScale * (0.6 + Math.sin(cycle * Math.PI) * 0.75);
+          const s = m.baseScale * (0.6 + Math.sin(cycle * Math.PI) * 0.72);
           m.mesh.scale.setScalar(s);
           (m.mesh.material as THREE.MeshBasicMaterial).opacity =
-            pose.motesIntensity * Math.sin(cycle * Math.PI) * 0.88;
+            pose.motesIntensity * Math.sin(cycle * Math.PI) * 0.86;
         });
 
-        // 4. Natural straight-in glide camera into the revealed golden slice aperture (zero warp!)
-        const camPos = evaluateQuadraticBezier(
-          IDLE_CAM_POS,
-          ARC_MID_POS,
-          REVEAL_END_POS,
-          pose.cameraBezierT,
-        );
-        camera.position.set(camPos.x, camPos.y, camPos.z);
+        updateSteam(idleSec, pose.steamIntensity);
+
+        // 5. Smooth camera choreography: glide to barista pour POV, then Bezier dive into rosetta heart
+        if (pose.cameraBezierT <= 0.001) {
+          const cx = THREE.MathUtils.lerp(0.12, OVERHEAD_CAM_POS.x, pose.cameraOverheadT);
+          const cy = THREE.MathUtils.lerp(3.35, OVERHEAD_CAM_POS.y, pose.cameraOverheadT);
+          const cz = THREE.MathUtils.lerp(currentIdleZ, OVERHEAD_CAM_POS.z, pose.cameraOverheadT);
+          camera.position.set(cx, cy, cz);
+          _lookTarget.set(
+            THREE.MathUtils.lerp(0.18, 0.0, pose.cameraOverheadT),
+            THREE.MathUtils.lerp(0.84, LIQUID_Y, pose.cameraOverheadT),
+            0,
+          );
+        } else {
+          const camPos = evaluateQuadraticBezier(
+            OVERHEAD_CAM_POS,
+            DIVE_ARC_MID,
+            DIVE_END_POS,
+            pose.cameraBezierT,
+          );
+          camera.position.set(camPos.x, camPos.y, camPos.z);
+          _lookTarget.set(0, LIQUID_Y - 0.04, -0.02);
+        }
+
         camera.fov = currentFov + pose.fovDeltaDeg;
         camera.updateProjectionMatrix();
-
-        lookTarget.set(0, 1.24 + (1 - pose.cameraBezierT) * -0.18, 0.35);
-        camera.lookAt(lookTarget);
+        camera.lookAt(_lookTarget);
 
         if (veilRef.current) {
           veilRef.current.style.opacity = String(pose.veilOpacity);
@@ -382,8 +477,9 @@ export function IntroPortal({
       window.removeEventListener('resize', handleResize);
       renderer.domElement.removeEventListener('click', handleCanvasClick);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
-      disposeCheesecakeAssembly(assembly);
+      disposeLatteCoffeeAssembly(assembly);
       plinthGeo.dispose();
+      plinthTopGeo.dispose();
       plinthMat.dispose();
       plinthRingGeo.dispose();
       plinthRingMat.dispose();
@@ -405,7 +501,7 @@ export function IntroPortal({
       <div
         ref={mountRef}
         className="absolute inset-0 h-full w-full"
-        aria-label="Interactive 3D artisan Basque cheesecake entrance for Mercado Coffee Bar"
+        aria-label="Interactive 3D latte art pour entrance for Mercado Coffee Bar"
       />
 
       {webglError && (
@@ -429,35 +525,36 @@ export function IntroPortal({
       )}
 
       {/* Top Brand Anchor + Controls */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-8">
-        <div className="flex items-center gap-3">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 py-4 sm:px-8 sm:py-5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img
             src="./assets/brand/rex-media-logo-light.png"
             alt="Rex Media"
-            className="h-7 w-auto object-contain sm:h-8"
+            className="h-6 w-auto shrink-0 object-contain sm:h-8"
           />
-          <span className="h-5 w-px bg-[#FAF8F4]/30" aria-hidden="true" />
-          <span className="font-display text-sm tracking-wide text-[#FAF8F4] sm:text-base whitespace-nowrap">
+          <span className="hidden h-5 w-px bg-[#FAF8F4]/30 sm:inline-block" aria-hidden="true" />
+          <span className="hidden truncate font-display text-sm tracking-wide text-[#FAF8F4] sm:inline sm:text-base">
             {CLIENT.name}
           </span>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2.5">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-[#E5C6A0]/35 bg-[#093B32]/90 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[#E5C6A0]/35 bg-[#093B32]/90 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:px-3 sm:py-2 sm:text-[11px] whitespace-nowrap"
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
+            <span className="hidden sm:inline">{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
+            <span className="sm:hidden">{soundEnabled ? 'On' : 'Audio'}</span>
           </button>
 
           <button
             type="button"
             onClick={triggerSkip}
             aria-label="Skip 3D introduction"
-            className="inline-flex items-center gap-1.5 rounded-sm border border-[#FAF8F4]/25 bg-[#093B32]/90 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[#FAF8F4]/25 bg-[#093B32]/90 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:px-3 sm:py-2 sm:text-[11px] whitespace-nowrap"
           >
             <SkipForward className="h-3.5 w-3.5" />
             <span>Skip Intro</span>
@@ -466,18 +563,22 @@ export function IntroPortal({
       </div>
 
       {/* Compact Non Blocking Bottom Action Dock */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 px-5 pb-7 sm:pb-9">
+      <div
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 px-5 pb-7 transition-opacity duration-300 sm:pb-9 ${
+          phase === 'pouring' ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5C6A0] text-center">
-          Tap the cheesecake or press Enter to slice open the proposal
+          Tap the cup or press Enter to pour latte art & enter
         </p>
 
         <button
           type="button"
           onClick={triggerDive}
-          disabled={phase === 'slicing'}
+          disabled={phase === 'pouring'}
           className="pointer-events-auto inline-flex items-center gap-2.5 rounded-sm bg-[#FFCA28] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#093B32] shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.99] disabled:opacity-75 whitespace-nowrap"
         >
-          <span>{phase === 'slicing' ? 'Slicing Open Proposal…' : 'Slice Cheesecake & Enter Proposal'}</span>
+          <span>{phase === 'pouring' ? 'Pouring Latte Art…' : 'Pour Latte Art & Enter Proposal'}</span>
           <ArrowDownRight className="h-4 w-4" />
         </button>
 
