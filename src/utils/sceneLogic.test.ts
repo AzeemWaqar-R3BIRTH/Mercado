@@ -38,13 +38,13 @@ test('dynamic cursor luminance classifies light ivory and dark forest correctly'
 });
 
 test('orbital graph presets, conduit pairs, and explode radius behave deterministically', () => {
-  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'all').length, 8);
-  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'demand').length, 3);
-  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'trust').length, 3);
-  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'conversion').length, 2);
+  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'all').length, 4);
+  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'pre').length, 1);
+  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'production').length, 2);
+  assert.equal(filterServiceNodes(GROWTH_SERVICES, 'post').length, 1);
 
   const pairs = buildUniqueConduitPairs(GROWTH_SERVICES);
-  assert.ok(pairs.length >= 8);
+  assert.equal(pairs.length, 6);
   const uniqueKeys = new Set(pairs.map((p) => p.key));
   assert.equal(uniqueKeys.size, pairs.length);
 

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   ACCOUNTABILITY_PILLARS,
-  AD_CAMPAIGN_TIERS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -12,7 +11,6 @@ import {
   CLIENT,
   CLIENT_RESPONSIBILITIES,
   COMPETITORS,
-  CONTENT_DISTRIBUTION,
   GROWTH_SERVICES,
   HERO_HOOK,
   IMMEDIATE_GAINS,
@@ -24,7 +22,7 @@ import {
   TOTAL_MONTHLY_RETAINER_PKR,
   WAITING_COSTS,
 } from '../data/proposalData';
-import { buildBookingBody, buildBookingSubject, buildWhatsAppUrl } from './bookingTemplates';
+import { BOOKING_SCOPE_OPTIONS, buildBookingBody, buildBookingSubject, buildWhatsAppUrl } from './bookingTemplates';
 
 const DASH_PATTERN = /[-–—]/;
 
@@ -36,7 +34,7 @@ function assertNoDashes(label: string, text: string) {
   );
 }
 
-test('proposal structure contains exactly 8 chapters, 6 rivals, 6 audit rows, and exact monthly sum', () => {
+test('proposal structure contains exactly 8 chapters, 6 rivals, 4 audit rows, 4 production stages, and exact monthly sum', () => {
   assert.equal(CHAPTER_NAV.length, 8);
   assert.equal(COMPETITORS.length, 6);
   assert.deepEqual(
@@ -45,17 +43,48 @@ test('proposal structure contains exactly 8 chapters, 6 rivals, 6 audit rows, an
   );
   assert.equal(COMPETITORS.some((r) => /mamasako|sugarlatte|coffeewagera/i.test(`${r.id} ${r.name}`)), false);
 
-  assert.equal(AUDIT_LEAKS.length, 6);
+  assert.equal(AUDIT_LEAKS.length, 4);
   assert.equal(AUDIT_LEAKS.some((row) => /brand identity/i.test(row.area)), false);
   assert.equal(WAITING_COSTS.some((card) => /inconsistent visual identity/i.test(card.title)), false);
 
-  assert.equal(GROWTH_SERVICES.length, 8);
+  assert.equal(GROWTH_SERVICES.length, 4);
+  assert.deepEqual(
+    GROWTH_SERVICES.map((s) => s.id),
+    ['preproduction', 'video', 'photo', 'postproduction'],
+  );
   const computedSum = GROWTH_SERVICES.reduce((sum, s) => sum + s.monthlyPricePkr, 0);
   assert.equal(computedSum, TOTAL_MONTHLY_RETAINER_PKR);
-  assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 365000);
+  assert.equal(TOTAL_MONTHLY_RETAINER_PKR, 150000);
 
-  const reelTotal = CONTENT_DISTRIBUTION.reduce((sum, item) => sum + item.quantity, 0);
-  assert.equal(reelTotal, 12);
+  // Confirm zero non-production marketing services or heavy technical specs remain in proposal data
+  const allCopy = JSON.stringify({
+    CHAPTER_NAV,
+    HERO_HOOK,
+    WAITING_COSTS,
+    IMMEDIATE_GAINS,
+    AUDIT_STRENGTHS,
+    AUDIT_LEAKS,
+    COMPETITORS,
+    GROWTH_SERVICES,
+    SEARCH_CONVERSION_PILLARS,
+    BUZZ_PILLARS,
+    SALES_FUNNEL,
+    ROADMAP_PHASES,
+    ACCOUNTABILITY_PILLARS,
+    KPI_MATRIX,
+    OPTIONAL_ADDONS,
+    CLIENT_RESPONSIBILITIES,
+  });
+  assert.equal(
+    /meta ads|ads manager|sales funnel|influencer|retargeting|ad spend|google business profile|\bseo\b|\bgeo\b|\broas\b|\bcpm\b|\bcpc\b|\bctr\b/i.test(allCopy),
+    false,
+    'Proposal data must contain only video production, product photography, pre production, and post production',
+  );
+  assert.equal(
+    /\b4k\b|10 bit|60fps|120fps|h\.264|tiff|\braw\b|\blut\b|luts|foley|tethered|negative fill|softbox|tungsten|led fixture|prime macro/i.test(allCopy),
+    false,
+    'Proposal data must avoid heavy technical production specs',
+  );
 });
 
 test('agency contact details and CNAME match exact requirements', () => {
@@ -126,12 +155,6 @@ test('strict zero hyphen and zero dash rule holds across all user facing copy an
     assertNoDashes('funnel.example', s.example);
   });
 
-  AD_CAMPAIGN_TIERS.forEach((t) => {
-    assertNoDashes('ad.type', t.type);
-    assertNoDashes('ad.objective', t.objective);
-    assertNoDashes('ad.focus', t.focus);
-  });
-
   ROADMAP_PHASES.forEach((ph) => {
     assertNoDashes('roadmap.window', ph.window);
     assertNoDashes('roadmap.title', ph.title);
@@ -153,17 +176,18 @@ test('strict zero hyphen and zero dash rule holds across all user facing copy an
   CLIENT_RESPONSIBILITIES.forEach((r) => assertNoDashes('resp', r));
 
   // Verify email / WhatsApp templates (excluding URL line with possible punctuation)
-  const subject = buildBookingSubject('Full 8 Service Monthly Growth Retainer');
+  assert.equal(BOOKING_SCOPE_OPTIONS.length, 4);
+  const subject = buildBookingSubject(BOOKING_SCOPE_OPTIONS[0]);
   assertNoDashes('booking.subject', subject);
   const body = buildBookingBody({
-    selectedScope: 'Full 8 Service Monthly Growth Retainer',
+    selectedScope: BOOKING_SCOPE_OPTIONS[0],
     contactName: 'Mercado Owner',
     contactPhone: '+923001234567',
     notes: 'Ready for month one shoot.',
   });
   assertNoDashes('booking.body', body);
   assert.ok(buildWhatsAppUrl({
-    selectedScope: 'Full 8 Service Monthly Growth Retainer',
+    selectedScope: BOOKING_SCOPE_OPTIONS[0],
     contactName: 'Mercado',
     contactPhone: '',
     notes: '',

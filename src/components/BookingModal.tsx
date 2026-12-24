@@ -113,7 +113,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
               Order Your Growth
             </h2>
             <p className="mt-0.5 text-xs text-[#FAF8F4]/80">
-              Confirmed Monthly Retainer · {formatPkr(TOTAL_MONTHLY_RETAINER_PKR)} (ad spend separate)
+              Confirmed Monthly Production Retainer · {formatPkr(TOTAL_MONTHLY_RETAINER_PKR)}
             </p>
           </div>
           <button
@@ -180,7 +180,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Share preferred kickoff date, current ad spend notes, or priority drinks to shoot."
+                placeholder="Share preferred shoot dates, lighting window, or signature drinks and dishes to capture first."
                 className="mt-1 w-full rounded-sm border border-[#093B32]/25 bg-white px-3 py-2 text-sm text-[#093B32] placeholder:text-[#093B32]/40"
               />
             </label>

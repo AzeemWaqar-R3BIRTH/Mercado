@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import {
   ACCOUNTABILITY_PILLARS,
-  AD_CAMPAIGN_TIERS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -21,7 +20,6 @@ import {
   CLIENT,
   CLIENT_RESPONSIBILITIES,
   COMPETITORS,
-  CONTENT_DISTRIBUTION,
   FOOTER_REPLAY_LABEL,
   formatPkr,
   GROWTH_SERVICES,
@@ -246,10 +244,10 @@ export default function App() {
             <div className="mt-14">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#9A3412]/25 pb-3">
                 <h2 className="font-display text-2xl font-medium text-[#093B32] sm:text-3xl">
-                  What Waiting Costs You Every Day
+                  What Unstructured Production Costs You
                 </h2>
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9A3412]">
-                  Four Quiet Revenue Leaks
+                  Four Core Production Gaps
                 </span>
               </div>
 
@@ -282,10 +280,10 @@ export default function App() {
             <div className="mt-14">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#093B32]/15 pb-3">
                 <h2 className="font-display text-2xl font-medium text-[#093B32] sm:text-3xl">
-                  Immediate Business Gains
+                  Immediate Production Upgrades
                 </h2>
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  From Day One Execution
+                  Studio Standard Execution
                 </span>
               </div>
 
@@ -325,13 +323,13 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 02 · Brand Audit & The Revenue Leak
+                Chapter 02 · Visual & Production Audit
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                Protect what Mercado already built while fixing six clear growth leaks
+                Protect Mercado’s consistent visual identity while closing four production gaps
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#093B32]/80">
-                These observations draw on Mercado’s visible digital footprint as of today. A complete Meta Business Suite and Instagram insights audit in Month 1 establishes verified baselines before scaling budgets.
+                These observations review Mercado’s current visual output and production readiness today. Every shoot day builds directly on the strong still photography identity already in place.
               </p>
             </div>
 
@@ -376,7 +374,7 @@ export default function App() {
                   Preliminary Audit Matrix
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-medium text-[#093B32]">
-                  Specific Strategic Leaks Fixed
+                  Production Gaps Addressed
                 </h3>
 
                 <div className="mt-5 divide-y divide-[#9A3412]/15">
@@ -420,14 +418,14 @@ export default function App() {
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#093B32]/15 pb-6">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Chapter 03 · The Competitive Landscape
+                  Chapter 03 · Visual Benchmark Landscape
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                  Six Karachi coffee and lounge rivals competing for attention
+                  Six Karachi cafes & lounges setting the visual production bar
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-[#093B32]/75">
-                The objective is never imitation. We isolate why rivals steal orders and sharpen Mercado’s own visual, product, and experience edge.
+                We benchmark how leading venues frame pours, lighting, dishes, and edits so Mercado’s video and photography craft stands at the top.
               </p>
             </div>
 
@@ -452,13 +450,13 @@ export default function App() {
                     <div className="mt-5 space-y-4 text-sm leading-relaxed">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A3412]">
-                          Why They Steal Orders
+                          What Stands Out Visually
                         </p>
                         <p className="mt-1 text-[#093B32]/82">{rival.whyTheySteal}</p>
                       </div>
                       <div className="border-t border-[#093B32]/10 pt-3">
                         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#093B32]">
-                          Mercado Counter Strategy
+                          Mercado Production Response
                         </p>
                         <p className="mt-1 font-medium text-[#093B32]">{rival.counterStrategy}</p>
                       </div>
@@ -476,25 +474,25 @@ export default function App() {
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#FAF8F4]/15 pb-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFCA28]">
-                    Differentiation Thesis
+                    Production Craft Thesis
                   </p>
                   <h3 className="mt-2 font-display text-2xl font-medium leading-snug">
-                    Three lanes where Mercado pulls permanently ahead
+                    Three production standards built into every shoot
                   </h3>
                 </div>
               </div>
               <ul className="mt-5 grid gap-5 md:grid-cols-3 text-sm leading-relaxed text-[#FAF8F4]/88">
                 <li>
-                  <strong className="block text-[#FFCA28]">Visual Differentiation</strong>
-                  <span className="mt-1 block">A signature visual rhythm recognizable before the caption loads.</span>
+                  <strong className="block text-[#FFCA28]">Pre Production Discipline</strong>
+                  <span className="mt-1 block">Every script, hook, shot list, and lighting plan locked before shoot day.</span>
                 </li>
                 <li>
-                  <strong className="block text-[#FFCA28]">Product Differentiation</strong>
-                  <span className="mt-1 block">Hero drink and food pairings built for repeat orders and shares.</span>
+                  <strong className="block text-[#FFCA28]">On Set Visual Craft</strong>
+                  <span className="mt-1 block">Cinema cameras and studio lighting giving video and photos equal finish.</span>
                 </li>
                 <li>
-                  <strong className="block text-[#FFCA28]">Experience Marketing</strong>
-                  <span className="mt-1 block">Reasons to visit Mercado beyond buying one cup of coffee.</span>
+                  <strong className="block text-[#FFCA28]">Post Production Finish</strong>
+                  <span className="mt-1 block">Colour grading, sound design, captions, and retouching delivered master ready.</span>
                 </li>
               </ul>
             </div>
@@ -510,13 +508,13 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 04 · Core Growth Architecture
+                Chapter 04 · Production Architecture
               </p>
               <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium leading-[1.12] text-[#093B32]">
-                Eight connected growth stations mapped around Mercado’s brand core
+                Four connected production stages built around Mercado’s cafe craft
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#093B32]/80 sm:text-base">
-                Explore how content production, creative direction, creator collaborations, Meta ads, sales funnels, and KPI reporting connect in an interactive 2D blueprint. Select any station or filter lens below.
+                Explore how pre production, cinema video production, editorial product photography, and post production connect into one repeatable monthly pipeline. Select any stage below.
               </p>
             </div>
 
@@ -539,10 +537,10 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 05 · Search, Reviews & Direct Conversion
+                Chapter 05 · Pre Production & Shoot Blueprint
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                Win high intent searches before guests ever open a delivery app
+                Every strong video and photograph is built before cameras roll
               </h2>
             </div>
 
@@ -585,13 +583,13 @@ export default function App() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Chapter 06 · Local Buzz, Campaigns & Repeat Loyalty
+                  Chapter 06 · Video Production & Product Photography
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                  Every reel has a commercial purpose beyond filling the grid
+                  Cinema motion and studio stills captured under one visual standard
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#093B32]/80">
-                  We stop deep, margin eroding discount blasts and replace them with structured content storytelling paired with a four stage performance funnel across Gulistan e Johar.
+                  Every monthly shoot pairs dedicated video production with editorial product photography so signature drinks, plated dishes, and late night ambience carry identical visual polish.
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -634,10 +632,10 @@ export default function App() {
             <div className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#093B32]/15 pb-3">
                 <h3 className="font-display text-2xl font-medium text-[#093B32]">
-                  Mercado’s Four Stage Performance Funnel
+                  Four Stage Production Workflow
                 </h3>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A522C]">
-                  Discover · Consider · Visit / Enquire · Measure & Optimise
+                  Pre Production · Video · Photography · Post Production
                 </span>
               </div>
 
@@ -665,64 +663,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-
-            {/* Content Mix Table & Ad Campaign Structure */}
-            <div className="mt-12 grid gap-6 lg:grid-cols-12">
-              <div className="rounded-sm border border-[#093B32]/15 bg-[#FAF8F4] p-6 lg:col-span-7">
-                <div className="flex items-baseline justify-between border-b border-[#093B32]/12 pb-3">
-                  <h3 className="font-display text-xl font-medium text-[#093B32]">
-                    Monthly Original Reels Distribution
-                  </h3>
-                  <span className="font-mono text-xs font-semibold text-[#7A522C] tabular-nums">
-                    12 Reels + 8 Statics
-                  </span>
-                </div>
-                <div className="mt-3 overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[#093B32]/12 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A522C]">
-                        <th className="py-2.5 pr-3">Content Category</th>
-                        <th className="py-2.5 pr-3">Strategic Purpose</th>
-                        <th className="py-2.5 text-right">Monthly Qty</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#093B32]/10">
-                      {CONTENT_DISTRIBUTION.map((row) => (
-                        <tr key={row.category}>
-                          <td className="py-3 pr-3 font-medium text-[#093B32]">{row.category}</td>
-                          <td className="py-3 pr-3 text-[#093B32]/78">{row.purpose}</td>
-                          <td className="py-3 text-right font-mono font-semibold text-[#093B32] tabular-nums">
-                            {row.quantity}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="rounded-sm border border-[#093B32]/15 bg-[#093B32] p-6 text-[#FAF8F4] lg:col-span-5" data-cursor-theme="dark">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFCA28]">
-                  Meta Advertising Structure
-                </p>
-                <h3 className="mt-2 font-display text-xl font-medium">
-                  Three Campaign Categories Focused on Gulistan e Johar
-                </h3>
-                <div className="mt-5 space-y-4">
-                  {AD_CAMPAIGN_TIERS.map((tier) => (
-                    <div key={tier.type} className="border-t border-[#FAF8F4]/15 pt-3.5">
-                      <p className="font-display text-base font-semibold text-[#FFCA28]">
-                        {tier.type}
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[#FAF8F4]/88">
-                        {tier.objective}
-                      </p>
-                      <p className="mt-1 text-xs text-[#E5C6A0]">{tier.focus}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -735,10 +675,10 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 07 · 6 Month Roadmap & Commercial Accountability
+                Chapter 07 · Post Production & Delivery Standards
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.12] text-[#093B32]">
-                A phased six month execution blueprint measured against real sales
+                A disciplined six month video and photography production cycle
               </h2>
             </div>
 
@@ -778,10 +718,10 @@ export default function App() {
             <div className="mt-14">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#093B32]/15 pb-3">
                 <h3 className="font-display text-2xl font-medium text-[#093B32]">
-                  Three Pillar Commercial Accountability
+                  Three Pillar Production Quality Control
                 </h3>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A522C]">
-                  Reporting Beyond Likes & Views
+                  From Brief to Master Delivery
                 </span>
               </div>
 
@@ -814,7 +754,7 @@ export default function App() {
             {/* KPI Reporting Matrix */}
             <div className="mt-10 rounded-sm border border-[#093B32]/15 bg-[#F2EFE9] p-6 sm:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Monthly Performance Scorecard
+                Monthly Production Delivery Checklist
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {KPI_MATRIX.map((row) => (
@@ -842,13 +782,13 @@ export default function App() {
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
             <div className="text-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                Chapter 08 · Investment, Monthly Deliverables & Booking
+                Chapter 08 · Investment, Production Scope & Booking
               </p>
               <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] text-[#093B32]">
-                We do not just want Mercado to be seen. We want Mercado to grow.
+                One dedicated production partner for every frame Mercado releases.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#093B32]/80">
-                Below is the complete monthly investment combining production, creative direction, creator restructuring, Meta performance marketing, funnel architecture, and executive reporting.
+                Below is the complete monthly production investment covering strictly pre production, video production, product photography, and post production.
               </p>
             </div>
 
@@ -860,37 +800,37 @@ export default function App() {
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFCA28]">
-                    Confirmed Monthly Retainer · Ad Spend Separate
+                    Confirmed Monthly Production Retainer
                   </p>
                   <p className="mt-3 font-mono text-4xl font-semibold tracking-tight text-[#FAF8F4] tabular-nums sm:text-5xl">
                     {formatPkr(TOTAL_MONTHLY_RETAINER_PKR)}
                   </p>
-                  <p className="mt-2 text-sm text-[#E5C6A0]">
-                    Per month · Proposed full scope investment covering all 8 core services below
+                  <p className="mt-2 max-w-xl text-sm text-[#E5C6A0]">
+                    Per month · Pre production, video production, product photography, and post production
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2.5 sm:items-end">
+                <div className="flex shrink-0 flex-col gap-2.5 sm:items-end">
                   <button
                     type="button"
                     onClick={() => setBookingOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#FFCA28] px-6 py-3.5 text-sm font-semibold text-[#093B32] transition-transform hover:scale-[1.02]"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-[#FFCA28] px-6 py-3.5 text-sm font-semibold text-[#093B32] transition-transform hover:scale-[1.02]"
                   >
                     <span>Order Your Growth</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
-                  <span className="font-mono text-[11px] text-[#FAF8F4]/70">
-                    Media budget billed directly on Meta
+                  <span className="whitespace-nowrap font-mono text-[11px] text-[#FAF8F4]/70 sm:text-right">
+                    All four production stages included
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* MANDATORY Single Column Deliverables List (01..08 stacked vertically on desktop, mobile & PDF) */}
+            {/* MANDATORY Single Column Deliverables List (01..04 stacked vertically on desktop, mobile & PDF) */}
             <div className="mt-10 rounded-sm border border-[#093B32]/15 bg-[#FAF8F4]">
               <div className="border-b border-[#093B32]/14 px-6 py-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A522C]">
-                  Itemized Monthly Scope · Single Column Deliverables List
+                  Itemized Monthly Production Scope · Single Column Breakdown
                 </p>
               </div>
               <ol className="divide-y divide-[#093B32]/12">
@@ -920,7 +860,7 @@ export default function App() {
               </ol>
               <div className="flex flex-col gap-1 border-t border-[#093B32]/20 bg-[#F2EFE9] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#7A522C]">
-                  Total Monthly Retainer (Ad Spend Separate)
+                  Total Monthly Production Retainer
                 </span>
                 <span className="font-mono text-xl font-semibold text-[#093B32] tabular-nums">
                   {formatPkr(TOTAL_MONTHLY_RETAINER_PKR)}

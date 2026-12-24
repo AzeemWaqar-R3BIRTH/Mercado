@@ -24,9 +24,9 @@ const CX = VIEW_W / 2;
 const CY = VIEW_H / 2;
 
 const CATEGORY_META: Record<Exclude<ServicePresetId, 'all'>, { label: string; color: string }> = {
-  demand: { label: 'Demand', color: '#FFCA28' },
-  trust: { label: 'Trust', color: '#E5C6A0' },
-  conversion: { label: 'Conversion', color: '#7AD3BE' },
+  pre: { label: 'Pre Prod', color: '#FFCA28' },
+  production: { label: 'Production', color: '#E5C6A0' },
+  post: { label: 'Post Prod', color: '#7AD3BE' },
 };
 
 function compute2DNodePosition(
@@ -36,12 +36,11 @@ function compute2DNodePosition(
   total: number,
 ): { x: number; y: number; angleRad: number } {
   const clamped = Math.max(0, Math.min(1, Number.isFinite(explode) ? explode : 0));
-  // Spread evenly in crisp balanced ellipse around center so labels never overlap at any expand value
+  // Spread evenly in balanced compass diamond around core
   const angleDeg = -90 + (index * 360) / total;
   const angleRad = (angleDeg * Math.PI) / 180;
 
-  // Alternate slight inner/outer orbit rhythm modulated smoothly by Layer Expand slider
-  const tierBias = service.category === 'conversion' ? 0.92 : service.category === 'trust' ? 1.0 : 1.08;
+  const tierBias = service.category === 'production' ? 1.04 : 0.96;
   const baseRx = 205 + clamped * 68;
   const baseRy = 148 + clamped * 44;
   const rx = baseRx * tierBias;
@@ -174,7 +173,7 @@ export function GrowthExplorer({
                 </span>
               ))}
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFCA28] tabular-nums">
-                {visibleServices.length}/8
+                {visibleServices.length}/{GROWTH_SERVICES.length}
               </span>
             </div>
           </div>
@@ -189,7 +188,7 @@ export function GrowthExplorer({
               className="h-full w-full select-none transition-transform duration-300 ease-out"
               style={{ transform: `scale(${zoom})` }}
               role="img"
-              aria-label="Interactive 2D Core Growth Architecture map showing eight connected stations around Mercado Coffee Bar"
+              aria-label="Interactive 2D Production Architecture map showing Pre Production, Video Production, Product Photography, and Post Production around Mercado Coffee Bar"
             >
               <defs>
                 <radialGradient id="mercadoCoreGlow" cx="50%" cy="50%" r="50%">
@@ -323,7 +322,7 @@ export function GrowthExplorer({
                   fontFamily="JetBrains Mono, monospace"
                   letterSpacing="0.18em"
                 >
-                  BRAND CORE
+                  PRODUCTION CORE
                 </text>
                 <text
                   y={24}
@@ -445,12 +444,12 @@ export function GrowthExplorer({
                   const active = preset === item.id;
                   const shortText =
                     item.id === 'all'
-                      ? 'All 8'
-                      : item.id === 'demand'
-                        ? 'Demand'
-                        : item.id === 'trust'
-                          ? 'Trust'
-                          : 'Convert';
+                      ? 'All 4'
+                      : item.id === 'pre'
+                        ? 'Pre Prod'
+                        : item.id === 'production'
+                          ? 'Production'
+                          : 'Post Prod';
                   return (
                     <button
                       key={item.id}
@@ -564,7 +563,7 @@ export function GrowthExplorer({
               </div>
               <div className="border-t border-[#093B32]/10 pt-3">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#093B32]">
-                  Commercial Outcome
+                  Production Outcome
                 </dt>
                 <dd className="mt-1 font-medium text-[#093B32]">
                   {activeService.commercialOutcome}
@@ -602,9 +601,9 @@ export function GrowthExplorer({
 
       {/* Accessible Station Selector Rail below stage */}
       <div
-        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8"
+        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
         role="tablist"
-        aria-label="Select core growth service station"
+        aria-label="Select production pipeline stage"
       >
         {GROWTH_SERVICES.map((service) => {
           const isSelected = service.id === selectedId;

@@ -511,7 +511,7 @@ export function IntroPortal({
               Rex Media × {CLIENT.name}
             </p>
             <h2 className="font-display text-3xl leading-tight">
-              Interactive Commercial Growth Proposal
+              Interactive Production Proposal
             </h2>
             <button
               type="button"

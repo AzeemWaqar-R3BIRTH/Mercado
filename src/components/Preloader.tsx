@@ -46,7 +46,7 @@ export function Preloader({ skip, onDone }: PreloaderProps) {
       />
 
       <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E5C6A0]">
-        {CLIENT.name} · Commercial Growth Proposal
+        {CLIENT.name} · Production Proposal
       </p>
 
       <div className="mt-6 h-[2px] w-56 overflow-hidden rounded-full bg-[#FAF8F4]/15">

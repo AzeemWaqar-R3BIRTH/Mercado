@@ -8,10 +8,10 @@ export interface BookingBriefInput {
 }
 
 export const BOOKING_SCOPE_OPTIONS = [
-  'Full 8 Service Monthly Growth Retainer',
-  'Content Production & Creative Direction Focus',
-  'Meta Performance Marketing & Sales Funnel Focus',
-  'Full Retainer Plus Custom Add On Discussion',
+  'Full Monthly Production Package (Pre Prod, Video, Photo & Post Prod)',
+  'Video Production & Post Production Focus',
+  'Product Photography & Retouching Focus',
+  'Full Production Package Plus Custom Shoot Add On',
 ];
 
 export function sanitizeNoDashes(value: string): string {
@@ -21,7 +21,7 @@ export function sanitizeNoDashes(value: string): string {
 export function buildBookingSubject(selectedScope: string): string {
   const safeScope = sanitizeNoDashes(selectedScope || BOOKING_SCOPE_OPTIONS[0]);
   return sanitizeNoDashes(
-    `${CLIENT.name} Growth Proposal · ${safeScope}`,
+    `${CLIENT.name} Production Proposal · ${safeScope}`,
   );
 }
 
@@ -30,21 +30,21 @@ export function buildBookingBody(input: BookingBriefInput): string {
   const safeName = sanitizeNoDashes(input.contactName || 'Mercado Coffee Bar Team');
   const safePhone = sanitizeNoDashes(input.contactPhone || 'Not provided yet');
   const safeNotes = sanitizeNoDashes(
-    input.notes || 'Ready to review the monthly retainer scope, audit checklist, and shoot schedule.',
+    input.notes || 'Ready to review the monthly production scope, pre production brief, and shoot schedule.',
   );
 
   return [
     'Hello Rex Media,',
     '',
-    `We would like to proceed with the commercial growth proposal prepared for ${CLIENT.name} (${CLIENT.address}).`,
+    `We would like to proceed with the production proposal prepared for ${CLIENT.name} (${CLIENT.address}).`,
     '',
     `Selected Scope: ${safeScope}`,
-    `Confirmed Monthly Retainer Reference: ${formatPkr(TOTAL_MONTHLY_RETAINER_PKR)} (ad spend separate)`,
+    `Confirmed Monthly Production Retainer: ${formatPkr(TOTAL_MONTHLY_RETAINER_PKR)}`,
     `Contact Name: ${safeName}`,
     `Preferred Phone or WhatsApp: ${safePhone}`,
     `Notes: ${safeNotes}`,
     '',
-    'Please share onboarding access steps and the first month shoot window.',
+    'Please share pre production briefing dates and the first month shoot window.',
     '',
     `Proposal Reference: ${CLIENT.canonicalUrl}`,
   ].join('\n');

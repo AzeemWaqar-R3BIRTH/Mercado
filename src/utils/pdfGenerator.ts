@@ -1,7 +1,6 @@
 import { jsPDF } from 'jspdf';
 import {
   ACCOUNTABILITY_PILLARS,
-  AD_CAMPAIGN_TIERS,
   AGENCY,
   AUDIT_LEAKS,
   AUDIT_STRENGTHS,
@@ -10,7 +9,6 @@ import {
   CLIENT,
   CLIENT_RESPONSIBILITIES,
   COMPETITORS,
-  CONTENT_DISTRIBUTION,
   formatPkr,
   GROWTH_SERVICES,
   HERO_HOOK,
@@ -213,7 +211,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   doc.addImage(REX_LOGO_LIGHT_DATA_URI, 'PNG', MARGIN + 5, 22, 42, 42 / REX_LOGO_ASPECT);
 
   setFontStyle(doc, 'helvetica', 'bold', 8, COLOR_GOLD);
-  doc.text('COMMERCIAL GROWTH PROPOSAL', MARGIN, 52);
+  doc.text('VIDEO & PHOTO PRODUCTION PROPOSAL', MARGIN, 52);
 
   setFontStyle(doc, 'times', 'bold', 30, COLOR_IVORY);
   const titleLines = wrapLines(doc, CLIENT.name, CONTENT_W);
@@ -281,7 +279,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 01 | The Urgent Wake Up');
+  addPageHeader(doc, 'Chapter 01 | The Production Gap');
   let y = drawSectionHeading(doc, HERO_HOOK.eyebrow, HERO_HOOK.headline, CONTENT_TOP_Y);
 
   setFontStyle(doc, 'helvetica', 'normal', 9.2, COLOR_BODY);
@@ -357,12 +355,12 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 2);
 
   // =========================================================================
-  // PAGE 3: Chapter 02 · Brand Audit & Revenue Leak
+  // PAGE 3: Chapter 02 · Visual & Production Audit
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 02 | Brand Audit & Revenue Leak');
-  y = drawSectionHeading(doc, 'Chapter 02 | Brand Audit', 'Assets Already Paid For vs Strategic Leaks Fixed', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 02 | Visual & Production Audit');
+  y = drawSectionHeading(doc, 'Chapter 02 | Production Audit', 'Assets Already Paid For vs Production Gaps Addressed', CONTENT_TOP_Y);
 
   y = drawBandLabel(doc, 'Assets Already Paid For (Strengths to Protect)', y, COLOR_FOREST);
   setFontStyle(doc, 'helvetica', 'normal', 8.9, COLOR_BODY);
@@ -373,7 +371,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   });
 
   y += 5;
-  y = drawBandLabel(doc, 'Specific Strategic Leaks Fixed', y, COLOR_TERRACOTTA);
+  y = drawBandLabel(doc, 'Specific Production Gaps Addressed', y, COLOR_TERRACOTTA);
 
   AUDIT_LEAKS.forEach((row) => {
     const innerW = CONTENT_W - 10;
@@ -408,8 +406,8 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 03 | Competitive Landscape');
-  y = drawSectionHeading(doc, 'Chapter 03 | 6 Karachi Rivals', 'Where Local Coffee & Lounge Attention Leaks Today', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 03 | Visual Benchmark Landscape');
+  y = drawSectionHeading(doc, 'Chapter 03 | 6 Karachi Benchmarks', 'Visual Craft Standards Across Local Coffee & Lounge Venues', CONTENT_TOP_Y);
 
   COMPETITORS.forEach((rival, idx) => {
     const innerW = CONTENT_W - 10;
@@ -419,10 +417,10 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     const posLines = wrapLines(doc, rival.positioning, innerW);
 
     setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_TERRACOTTA);
-    const stealLines = wrapLines(doc, `Why they steal orders: ${rival.whyTheySteal}`, innerW);
+    const stealLines = wrapLines(doc, `What stands out on screen: ${rival.whyTheySteal}`, innerW);
 
     setFontStyle(doc, 'helvetica', 'normal', 7.5, COLOR_FOREST);
-    const counterLines = wrapLines(doc, `Mercado counter strategy: ${rival.counterStrategy}`, innerW);
+    const counterLines = wrapLines(doc, `Mercado production response: ${rival.counterStrategy}`, innerW);
 
     const cardH =
       6.4 +
@@ -457,12 +455,12 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 4);
 
   // =========================================================================
-  // PAGE 5: Chapter 04 · Core Growth Architecture (Zero Pricing!)
+  // PAGE 5: Chapter 04 · Production Architecture (Zero Pricing!)
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 04 | Core Growth Architecture');
-  y = drawSectionHeading(doc, 'Chapter 04 | 8 Core Stations', 'One Integrated Growth System Around Mercado', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 04 | Production Architecture');
+  y = drawSectionHeading(doc, 'Chapter 04 | 4 Production Stages', 'One Connected Studio Pipeline Around Mercado', CONTENT_TOP_Y);
 
   GROWTH_SERVICES.forEach((service) => {
     const innerW = CONTENT_W - 10;
@@ -500,12 +498,12 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 5);
 
   // =========================================================================
-  // PAGE 6: Chapter 05 · Search, Reviews & Direct Conversion
+  // PAGE 6: Chapter 05 · Pre Production & Shoot Blueprint
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 05 | Search, Reviews & Conversion');
-  y = drawSectionHeading(doc, 'Chapter 05 | Local Search & GEO', 'Capturing High Intent Local Coffee Searches', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 05 | Pre Production Blueprint');
+  y = drawSectionHeading(doc, 'Chapter 05 | Pre Production', 'Locking Every Hook, Lighting Plot & Shot Before Roll', CONTENT_TOP_Y);
 
   SEARCH_CONVERSION_PILLARS.forEach((pillar) => {
     const innerW = CONTENT_W - 14;
@@ -547,98 +545,56 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   addPageFooter(doc, 6);
 
   // =========================================================================
-  // PAGE 7: Chapter 06 · Local Buzz, Campaigns & Sales Funnel
+  // PAGE 7: Chapter 06 · Video Production & Product Photography
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'stone');
-  addPageHeader(doc, 'Chapter 06 | Local Buzz & Funnel');
-  y = drawSectionHeading(doc, 'Chapter 06 | Content & Loyalty', '12 Monthly Reels, Campaigns & 4 Stage Sales Funnel', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 06 | Video & Photography');
+  y = drawSectionHeading(doc, 'Chapter 06 | On Site Capture', 'Video Production, Product Photography & 4 Stage Workflow', CONTENT_TOP_Y);
 
   BUZZ_PILLARS.forEach((p) => {
-    setFontStyle(doc, 'times', 'bold', 10.6, COLOR_FOREST);
+    setFontStyle(doc, 'times', 'bold', 11.4, COLOR_FOREST);
     doc.text(pdfSafe(`${p.number}  |  ${p.title}`), MARGIN, y);
-    setFontStyle(doc, 'helvetica', 'normal', 8.2, COLOR_BODY);
-    y = drawWrapped(doc, p.summary, MARGIN, y + 4.3, CONTENT_W, ptToLineMm(8.2, 1.28)) + 2.6;
-  });
-
-  y += 1.5;
-  y = drawBandLabel(doc, 'Monthly Reels Distribution (12 Total Original Reels)', y, COLOR_BRONZE);
-
-  const catColW = 54;
-  const qtyColW = 14;
-  const purposeColX = MARGIN + catColW;
-  const purposeColW = CONTENT_W - catColW - qtyColW - 4;
-
-  CONTENT_DISTRIBUTION.forEach((item) => {
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
-    const pLines = wrapLines(doc, item.purpose, purposeColW);
-    const rowH = Math.max(8.0, 3.4 + pLines.length * 3.5 + 1.8);
-
-    doc.setFillColor(COLOR_IVORY[0], COLOR_IVORY[1], COLOR_IVORY[2]);
-    doc.rect(MARGIN, y, CONTENT_W, rowH, 'F');
-    doc.setDrawColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
-    doc.setLineWidth(0.08);
-    doc.line(MARGIN, y + rowH, PAGE_W - MARGIN, y + rowH);
-
-    setFontStyle(doc, 'helvetica', 'bold', 8.2, COLOR_FOREST);
-    doc.text(pdfSafe(item.category), MARGIN + 4, y + 5.2);
-
-    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
-    drawLines(doc, pLines, purposeColX, y + 5.2, 3.5);
-
-    setFontStyle(doc, 'courier', 'bold', 8.5, COLOR_FOREST);
-    doc.text(String(item.quantity), PAGE_W - MARGIN - 4.5, y + 5.2, { align: 'right' });
-
-    y += rowH + 0.9;
+    setFontStyle(doc, 'helvetica', 'normal', 9.0, COLOR_BODY);
+    y = drawWrapped(doc, p.summary, MARGIN, y + 5.2, CONTENT_W, ptToLineMm(9.0, 1.38)) + 5.2;
   });
 
   y += 6.5;
-  y = drawBandLabel(doc, 'Four Stage Sales Funnel', y, COLOR_BRONZE);
+  y = drawBandLabel(doc, 'Four Stage Production Workflow', y, COLOR_BRONZE);
 
   SALES_FUNNEL.forEach((stage) => {
-    const innerW = CONTENT_W - 9;
-    const fLineH = ptToLineMm(7.9, 1.28);
-    setFontStyle(doc, 'helvetica', 'normal', 7.9, COLOR_BODY);
+    const innerW = CONTENT_W - 12;
+    const fLineH = ptToLineMm(9.0, 1.36);
+    setFontStyle(doc, 'helvetica', 'normal', 9.0, COLOR_BODY);
     const bodyLines = wrapLines(doc, `${stage.description} Example: ${stage.example}`, innerW);
-    const cardH = 4.6 + 3.9 + bodyLines.length * fLineH + 2.5;
+    const cardH = 7.2 + 6.4 + bodyLines.length * fLineH + 4.8;
 
     doc.setFillColor(COLOR_IVORY[0], COLOR_IVORY[1], COLOR_IVORY[2]);
     doc.rect(MARGIN, y, CONTENT_W, cardH, 'F');
     doc.setFillColor(COLOR_BRONZE[0], COLOR_BRONZE[1], COLOR_BRONZE[2]);
-    doc.rect(MARGIN, y, 0.9, cardH, 'F');
+    doc.rect(MARGIN, y, 1.1, cardH, 'F');
 
-    setFontStyle(doc, 'courier', 'bold', 7.5, COLOR_BRONZE);
-    doc.text(pdfSafe(`${stage.step}  |  ${stage.stage.toUpperCase()}`), MARGIN + 4.5, y + 4.6);
+    setFontStyle(doc, 'courier', 'bold', 8.0, COLOR_BRONZE);
+    doc.text(pdfSafe(`${stage.step}  |  ${stage.stage.toUpperCase()}`), MARGIN + 6, y + 6.8);
 
-    setFontStyle(doc, 'helvetica', 'normal', 7.9, COLOR_BODY);
-    drawLines(doc, bodyLines, MARGIN + 4.5, y + 8.8, fLineH);
+    setFontStyle(doc, 'times', 'bold', 11.2, COLOR_FOREST);
+    doc.text(pdfSafe(stage.headline), MARGIN + 6, y + 12.6);
 
-    y += cardH + 1.8;
-  });
+    setFontStyle(doc, 'helvetica', 'normal', 9.0, COLOR_BODY);
+    drawLines(doc, bodyLines, MARGIN + 6, y + 18.0, fLineH);
 
-  y += 2.8;
-  y = drawBandLabel(doc, 'Meta Ad Campaign Structure', y, COLOR_BRONZE);
-  AD_CAMPAIGN_TIERS.forEach((tier) => {
-    setFontStyle(doc, 'helvetica', 'bold', 8, COLOR_FOREST);
-    const prefix = `${pdfSafe(tier.type)}: `;
-    const prefixW = doc.getTextWidth(prefix);
-    doc.text(prefix, MARGIN, y);
-
-    setFontStyle(doc, 'helvetica', 'normal', 8, COLOR_BODY);
-    const restLines = wrapLines(doc, tier.objective, CONTENT_W - prefixW);
-    drawLines(doc, restLines, MARGIN + prefixW, y, 3.6);
-    y += Math.max(1, restLines.length) * 3.6 + 1.6;
+    y += cardH + 4.8;
   });
 
   addPageFooter(doc, 7);
 
   // =========================================================================
-  // PAGE 8: Chapter 07 · 6 Month Roadmap & Accountability
+  // PAGE 8: Chapter 07 · Post Production & Delivery Standards
   // =========================================================================
   doc.addPage();
   fillLightPage(doc, 'ivory');
-  addPageHeader(doc, 'Chapter 07 | 6 Month Roadmap');
-  y = drawSectionHeading(doc, 'Chapter 07 | Roadmap & Accountability', 'From Audit Foundation to Repeat Customer Scale', CONTENT_TOP_Y);
+  addPageHeader(doc, 'Chapter 07 | Post Production');
+  y = drawSectionHeading(doc, 'Chapter 07 | Post Production & Cycle', 'From Raw Camera Capture to Finished Master Archive', CONTENT_TOP_Y);
 
   ROADMAP_PHASES.forEach((phase) => {
     const innerW = CONTENT_W - 12;
@@ -682,7 +638,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   });
 
   y += 2;
-  y = drawBandLabel(doc, 'Three Pillar Commercial Accountability', y, COLOR_BRONZE);
+  y = drawBandLabel(doc, 'Three Pillar Production Quality Control', y, COLOR_BRONZE);
   ACCOUNTABILITY_PILLARS.forEach((ap) => {
     setFontStyle(doc, 'helvetica', 'bold', 8.8, COLOR_FOREST);
     doc.text(pdfSafe(`${ap.number}  |  ${ap.title}`), MARGIN, y);
@@ -691,7 +647,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   });
 
   y += 2.5;
-  y = drawBandLabel(doc, 'Key Performance Indicators', y, COLOR_BRONZE);
+  y = drawBandLabel(doc, 'Monthly Production Delivery Checklist', y, COLOR_BRONZE);
 
   const kpiCatW = 48;
   const kpiIndX = MARGIN + kpiCatW;
@@ -723,7 +679,7 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   doc.addPage();
   fillLightPage(doc, 'stone');
   addPageHeader(doc, 'Chapter 08 | Investment & Booking');
-  y = drawSectionHeading(doc, 'Chapter 08 | Investment', 'Monthly Deliverables & Order Your Growth', CONTENT_TOP_Y);
+  y = drawSectionHeading(doc, 'Chapter 08 | Production Investment', 'Monthly Production Retainer & Shoot Booking', CONTENT_TOP_Y);
 
   // Dark Forest Confirmed Retainer Banner
   doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
@@ -732,26 +688,26 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
   doc.rect(MARGIN, y, 1.4, 25, 'F');
 
   setFontStyle(doc, 'helvetica', 'bold', 7.5, COLOR_GOLD);
-  doc.text('CONFIRMED MONTHLY RETAINER (AD SPEND SEPARATE)', MARGIN + 6, y + 7.5);
+  doc.text('CONFIRMED MONTHLY PRODUCTION RETAINER', MARGIN + 6, y + 7.5);
 
   setFontStyle(doc, 'courier', 'bold', 20, COLOR_IVORY);
   doc.text(`${formatPkr(TOTAL_MONTHLY_RETAINER_PKR)} / month`, MARGIN + 6, y + 17.5);
 
   setFontStyle(doc, 'helvetica', 'normal', 7.8, COLOR_SAND);
-  doc.text('All 8 core monthly services included below', PAGE_W - MARGIN - 6, y + 17.5, { align: 'right' });
-  y += 31;
+  doc.text('All 4 production stages included below', PAGE_W - MARGIN - 6, y + 17.5, { align: 'right' });
+  y += 33;
 
-  // MANDATORY Single Column Deliverables List (01..08 stacked vertically)
-  y = drawBandLabel(doc, 'Single Column Monthly Deliverables Breakdown', y, COLOR_BRONZE);
+  // MANDATORY Single Column Production Deliverables List (01..04 stacked vertically)
+  y = drawBandLabel(doc, 'Single Column Monthly Production Breakdown', y, COLOR_BRONZE);
 
-  const priceReserveW = 30; // strict right gutter so descriptions NEVER collide with price
+  const priceReserveW = 32; // strict right gutter so descriptions NEVER collide with price
   const descX = MARGIN + 11;
   const descW = CONTENT_W - 11 - priceReserveW - 4;
 
   GROWTH_SERVICES.forEach((service) => {
-    setFontStyle(doc, 'helvetica', 'normal', 7.6, COLOR_BODY);
+    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
     const summaryLines = wrapLines(doc, service.deliverableSummary, descW);
-    const rowH = Math.max(12.8, 6.2 + summaryLines.length * 3.4 + 2.8);
+    const rowH = Math.max(18.5, 8.2 + summaryLines.length * 4.0 + 4.4);
 
     doc.setFillColor(COLOR_IVORY[0], COLOR_IVORY[1], COLOR_IVORY[2]);
     doc.rect(MARGIN, y, CONTENT_W, rowH, 'F');
@@ -759,59 +715,59 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
     doc.setLineWidth(0.1);
     doc.line(MARGIN, y + rowH, PAGE_W - MARGIN, y + rowH);
 
-    setFontStyle(doc, 'courier', 'bold', 8.2, COLOR_BRONZE);
-    doc.text(service.number, MARGIN + 3.5, y + 5.6);
+    setFontStyle(doc, 'courier', 'bold', 8.8, COLOR_BRONZE);
+    doc.text(service.number, MARGIN + 3.5, y + 7.2);
 
-    setFontStyle(doc, 'helvetica', 'bold', 8.8, COLOR_FOREST);
-    doc.text(pdfSafe(service.title), descX, y + 5.6);
+    setFontStyle(doc, 'helvetica', 'bold', 9.6, COLOR_FOREST);
+    doc.text(pdfSafe(service.title), descX, y + 7.2);
 
-    setFontStyle(doc, 'helvetica', 'normal', 7.6, COLOR_BODY);
-    drawLines(doc, summaryLines, descX, y + 9.6, 3.4);
+    setFontStyle(doc, 'helvetica', 'normal', 8.0, COLOR_BODY);
+    drawLines(doc, summaryLines, descX, y + 12.0, 4.0);
 
-    setFontStyle(doc, 'courier', 'bold', 8.8, COLOR_FOREST);
-    doc.text(formatPkr(service.monthlyPricePkr), PAGE_W - MARGIN - 4, y + 6.4, { align: 'right' });
+    setFontStyle(doc, 'courier', 'bold', 9.6, COLOR_FOREST);
+    doc.text(formatPkr(service.monthlyPricePkr), PAGE_W - MARGIN - 4, y + 7.8, { align: 'right' });
 
-    y += rowH + 0.6;
+    y += rowH + 2.2;
   });
 
-  y += 5;
+  y += 9;
   y = drawBandLabel(doc, 'Optional Out of Scope Add Ons (Custom Quotation Required)', y, COLOR_BRONZE);
   OPTIONAL_ADDONS.forEach((addon) => {
-    setFontStyle(doc, 'courier', 'normal', 7.5, COLOR_BRONZE);
+    setFontStyle(doc, 'courier', 'normal', 7.6, COLOR_BRONZE);
     const scopeW = doc.getTextWidth(pdfSafe(addon.scope));
     const titleMaxW = CONTENT_W - scopeW - 10;
 
     drawBulletDot(doc, MARGIN + 1.8, y, COLOR_BRONZE, 0.55);
-    setFontStyle(doc, 'helvetica', 'bold', 8.1, COLOR_FOREST);
+    setFontStyle(doc, 'helvetica', 'bold', 8.6, COLOR_FOREST);
     const tLines = wrapLines(doc, addon.title, titleMaxW);
-    drawLines(doc, tLines, MARGIN + 4.8, y, 3.6);
+    drawLines(doc, tLines, MARGIN + 4.8, y, 4.0);
 
-    setFontStyle(doc, 'courier', 'normal', 7.5, COLOR_BRONZE);
+    setFontStyle(doc, 'courier', 'normal', 7.6, COLOR_BRONZE);
     doc.text(pdfSafe(addon.scope), PAGE_W - MARGIN, y, { align: 'right' });
 
-    y += Math.max(1, tLines.length) * 3.6 + 1.8;
+    y += Math.max(1, tLines.length) * 4.0 + 3.4;
   });
 
-  y += 4;
+  y += 8;
   y = drawBandLabel(doc, 'What We Need From Mercado', y, COLOR_BRONZE);
-  setFontStyle(doc, 'helvetica', 'normal', 7.8, COLOR_BODY);
-  CLIENT_RESPONSIBILITIES.slice(0, 5).forEach((item) => {
+  setFontStyle(doc, 'helvetica', 'normal', 8.4, COLOR_BODY);
+  CLIENT_RESPONSIBILITIES.forEach((item) => {
     drawBulletDot(doc, MARGIN + 1.8, y, COLOR_FOREST, 0.55);
-    y = drawWrapped(doc, item, MARGIN + 4.8, y, CONTENT_W - 6, 3.6) + 1.4;
+    y = drawWrapped(doc, item, MARGIN + 4.8, y, CONTENT_W - 6, 4.2) + 2.8;
   });
 
   // Final Booking Action Bar with dynamically spaced clickable Email / WhatsApp / Call links
-  const barH = 20;
-  y = Math.min(Math.max(y + 4, 250), CONTENT_BOTTOM_Y - barH);
+  const barH = 22;
+  y = Math.min(Math.max(y + 6, 246), CONTENT_BOTTOM_Y - barH);
   doc.setFillColor(COLOR_FOREST[0], COLOR_FOREST[1], COLOR_FOREST[2]);
   doc.rect(MARGIN, y, CONTENT_W, barH, 'F');
 
-  setFontStyle(doc, 'times', 'bold', 10.8, COLOR_IVORY);
-  doc.text('Ready to launch Mercado Coffee Bar growth?', MARGIN + 5.5, y + 7.8);
+  setFontStyle(doc, 'times', 'bold', 11.4, COLOR_IVORY);
+  doc.text('Ready to book Mercado Coffee Bar production?', MARGIN + 5.5, y + 8.6);
 
-  setFontStyle(doc, 'helvetica', 'bold', 8.0, COLOR_GOLD);
+  setFontStyle(doc, 'helvetica', 'bold', 8.2, COLOR_GOLD);
   let bx = MARGIN + 5.5;
-  const actionY = y + 14.5;
+  const actionY = y + 15.6;
   const emailLabel = `Email ${AGENCY.email}`;
   doc.textWithLink(emailLabel, bx, actionY, { url: `mailto:${AGENCY.email}` });
   bx += doc.getTextWidth(emailLabel) + 7;
@@ -839,5 +795,5 @@ export function buildProposalPdfDocument(): GeneratedPdfSummary {
 // Synchronous PDF download trigger (zero async/await before doc.save)
 export function downloadProposalPdfSync(): void {
   const { doc } = buildProposalPdfDocument();
-  doc.save('RexMedia_MercadoCoffeeBar_CommercialGrowthProposal.pdf');
+  doc.save('RexMedia_MercadoCoffeeBar_ProductionProposal.pdf');
 }
